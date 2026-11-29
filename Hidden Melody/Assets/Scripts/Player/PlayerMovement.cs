@@ -8,6 +8,13 @@ public class PlayerMovement : MonoBehaviour
     [Header("Inputs")]
     [SerializeField] InputActionReference leftInput;
     [SerializeField] bool walkingLeft = false;
+
+    //audio for jump and falling
+    [SerializeField] private AudioClip jumpAudio;
+    [SerializeField] private AudioClip landAudio;
+    private AudioSource jumpLandSource;
+    private bool waitingForLanding;
+
     void WalkLeft(InputAction.CallbackContext obj)
     {
         if(obj.started)
@@ -91,6 +98,11 @@ public class PlayerMovement : MonoBehaviour
         {
             movementVector += Vector2.up * jumpForce;
             grounded = false;
+
+            //plays jump auduio 
+            if (jumpAudio != null)
+                jumpLandSource.PlayOneShot(jumpAudio);
+
         }
     }
     [SerializeField] float zLevel = 0.0f;
@@ -180,15 +192,26 @@ public class PlayerMovement : MonoBehaviour
 
     void Start()
     {
+
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;
 
         height = capsuleCollider.height;
         center = capsuleCollider.center;
+
+        jumpLandSource = gameObject.AddComponent<AudioSource>();
+        jumpLandSource.playOnAwake = false;
+
     }
 
     private void FixedUpdate()
     {
+
+        //detects falling 
+        if (!IsGrounded && rb.linearVelocity.y < -0.1f)
+            waitingForLanding = true;
+
+
         //Make sure player doesn't move on z-axis
         if (transform.position.z != zLevel)
             transform.position = new Vector3(transform.position.x, transform.position.y, zLevel);
@@ -251,6 +274,14 @@ public class PlayerMovement : MonoBehaviour
             if (contact.normal.y > 0.5f)
             {
                 grounded = true;
+
+                if (waitingForLanding)
+                {
+                    waitingForLanding = false;
+
+                    if (landAudio != null)
+                        jumpLandSource.PlayOneShot(landAudio);
+                }
             }
         }
     }
@@ -259,4 +290,6 @@ public class PlayerMovement : MonoBehaviour
     {
         grounded = false;
     }
+
+
 }
