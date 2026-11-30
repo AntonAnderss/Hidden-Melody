@@ -3,84 +3,70 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
+public enum FinalBossPhase
+{
+    None = 0,
+    Chase = 1,
+    Fight = 2
+}
+
 public class FinalBoss : MonoBehaviour
 {
-    [SerializeField] bool inBattle = false;
+    [Header("Boss Properties")]
+    [SerializeField] private FinalBossPhase phase;
+    public FinalBossPhase CurrentPhase { get { return phase; } }
 
-    [Header("Wall")]
-    [SerializeField] float maxWallY;
-    [SerializeField] float minWallY;
-    float WallSize {  get { return maxWallY - minWallY; } }
-    [SerializeField] float wallX;
-    [SerializeField] float holeProcentage; //Between 0.01 - 1.0
+    Rigidbody Rigidbody { get { return GetComponent<Rigidbody>(); } } 
 
-    [Header("Debug")]
-    [SerializeField] float wallTime = 3.0f;
-    Timer timer;
+    [Header("Chase phase")]
+    [SerializeField] float chaseSpeed = 1.0f;
+
+    [Header("External")]
+    [SerializeField] WallBuilder wallBuilder = null;
 
     public void Start()
     {
-        timer = new Timer(wallTime);
+        wallBuilder = GetComponent<WallBuilder>();
     }
 
     // Boss logic
     public void Update()
     {
-        if (!timer.TargetTimeReached())
+        // Hasn't started battle 
+        if (phase == FinalBossPhase.None)
             return;
 
-        // Remove the old wall, before building a new one
-        RemoveWall();
-        BuildWall();
+        // In phase one (Chase)
+        if (phase == FinalBossPhase.Chase)
+            ChasePhase();
+
+        if (phase == FinalBossPhase.Fight)
+            return;
+    }
+
+    public void FixedUpdate()
+    {
+        // Everything related to rigid body here
+
+
     }
 
     public void StartBattle()
     {
         gameObject.SetActive(true);
-        inBattle = true;
+        phase = FinalBossPhase.Chase;
     }
 
-    /* Wall handling */
-    void BuildWall()
+    void ChasePhase()
     {
-        // Finds out where the hole will be place 
-        System.Random rnd = new System.Random();
-        int holePlacement = rnd.Next(1, 100);
-        float holePlacementProcentage = (float)holePlacement / 100.0f;
+        // Handles WallBuilding  extrnally
 
-        // Define hole
-        float holeY = Mathf.Lerp(minWallY, maxWallY, holePlacementProcentage);
-        float holeSize = WallSize * holeProcentage;
-
-        //Build top wall
-        float topWallBottom = holeY + (holeSize / 2.0f);
-        float topWallMiddle = (maxWallY + topWallBottom) / 2.0f;
-        GameObject topWall = BuildWallPiece(wallX, topWallMiddle, maxWallY, topWallBottom);
-
-        //Build bottom wall
-        float bottomWalltop = holeY - (holeSize / 2.0f);
-        float bottomWallMiddle = (bottomWalltop + minWallY) / 2.0f;
-        GameObject bottomWall = BuildWallPiece(wallX, bottomWallMiddle, bottomWalltop, minWallY);
+        // Add boss chasing here
+        Rigidbody.linearVelocity = new Vector3(chaseSpeed, 0, 0);
     }
 
-    void RemoveWall()
+    void FightPhase()
     {
-        GameObject[] walls =GameObject.FindGameObjectsWithTag("WallPiece");
-
-        for(int i = 0; i  < walls.Length; i++)
-            if (walls[i] != null)
-                Destroy(walls[i]);
-    }
-
-    GameObject BuildWallPiece(float x, float y, float top, float bottom)
-    {
-        GameObject wall = GameObject.CreatePrimitive(PrimitiveType.Cube);
-        wall.transform.position = new Vector3(wallX, y, 0);
-        wall.transform.rotation = Quaternion.identity;
-        wall.transform.localScale = new Vector3(1, top - bottom, 1);
-        wall.tag = "WallPiece";
-        wall.name = "Wall piece";
-
-        return wall;
+        // Add fight here
     }
 }
