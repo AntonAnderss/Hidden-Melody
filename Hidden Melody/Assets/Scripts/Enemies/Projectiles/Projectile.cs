@@ -10,23 +10,16 @@ public class Projectile : MonoBehaviour
     [SerializeField] protected int damageMultiplier = 1;
     [SerializeField] protected int damage = 2;
     [SerializeField] protected float totalDamage = 2;
-    protected AudioSource audioSource;
-
-    void Awake()
-    {
-        audioSource = GetComponent<AudioSource>();
-        BadNoteSound();
-    }
     private void OnTriggerEnter(Collider other)
     {
-        if (other.GetComponentInParent<ShieldCollision>() != null)
+        if (other.gameObject.CompareTag("Shield"))
         {
-            Debug.Log("Shield");
+            //Debug.Log("Shield: " + other.gameObject.CompareTag("Shield"));
             Destroy(gameObject);
         }
         else if (other.gameObject.CompareTag("Player"))
         {
-            Debug.Log("Player");
+            //Debug.Log("Player : " + other.gameObject.CompareTag("Player"));
             totalDamage = damage * damageMultiplier;
 
             HealthSystem playerHealth = other.gameObject.GetComponent<HealthSystem>();
@@ -39,18 +32,4 @@ public class Projectile : MonoBehaviour
             Destroy(gameObject);
         }
     }
-    private void BadNoteSound()
-    {
-        if (SoundBank.Instance == null)
-            return;
-
-        AudioClip hitSound = SoundBank.Instance.GetEnemySound("BadNoteHit");
-        if(hitSound == null)
-        {
-            Debug.Log("No Sound");
-            return;
-        }
-        audioSource.PlayOneShot(hitSound);
-    }
-
 }
