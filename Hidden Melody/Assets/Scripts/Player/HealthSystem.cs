@@ -75,7 +75,6 @@ public class HealthSystem : MonoBehaviour
             if (tickingDown)
             {
                 LooseHealth(loosePerSecond * Time.deltaTime);
-
             }
             if (currentHealthLevel != healthLevel.high)
             {

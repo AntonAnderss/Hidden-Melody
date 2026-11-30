@@ -40,11 +40,11 @@ public class GateSequence : MonoBehaviour
         if (number != nextButton)
         {
             nextButton = 1;
-            Debug.Log("Wrong order! Start again from button 1.");
+            //Debug.Log("Wrong order! Start again from button 1.");
             return;
         }
 
-        Debug.Log("Correct button: " + number);
+        //Debug.Log("Correct button: " + number);
         nextButton++;
 
         if (nextButton > 3)

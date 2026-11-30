@@ -20,3 +20,4 @@ MonoBehaviour:
   abilities:
   - {fileID: 11400000, guid: 889bc43876afe174bb7b439da489f72c, type: 2}
   - {fileID: 11400000, guid: 9cfe2d688a53b9343bb519016f8d810b, type: 2}
+  - {fileID: 11400000, guid: 7989af5d7b7eb634f860e897f453f6c5, type: 2}

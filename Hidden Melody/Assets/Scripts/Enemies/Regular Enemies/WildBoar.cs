@@ -1,3 +1,5 @@
+using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -19,6 +21,9 @@ public class WildBoar : Enemy
     private Rigidbody rigidbody;
     private float speed = 7;
     private bool playerSpotted;
+    private bool isRushing;
+    private AudioSource audioSource;
+    private AudioClip attackSound, runningSound;
     private void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
@@ -34,6 +39,10 @@ public class WildBoar : Enemy
         rigidbody = GetComponent<Rigidbody>();
 
         playerSpotted = false;
+        isRushing = false;
+        audioSource = GetComponent<AudioSource>();
+        attackSound = SoundBank.Instance.GetEnemySound("PigSqueel");
+        runningSound = SoundBank.Instance.GetEnemySound("AnimalRunning");
     }
     void Update()
     {
@@ -41,10 +50,10 @@ public class WildBoar : Enemy
         {
             currentCooldownTime += Time.deltaTime;
             //Debug.Log(cooldownTimer);
-            if(currentCooldownTime > cooldownTimer)
+            if(currentCooldownTime > cooldownTimer && !isRushing)
             {
-                //Debug.Log("Rush");
-                RushPlayer();
+                ChooseRushDirection();
+                ResetTimers();
             }
         }
     }
@@ -55,23 +64,29 @@ public class WildBoar : Enemy
         if (direction < 0)
         {
             currentDirection = -1;
-            //Change rotation
+            transform.rotation = Quaternion.Euler(0, 180, 0);
         }
         else
         {
             currentDirection = 1;
-            //Change rotation
+            transform.rotation = Quaternion.Euler(0, 0, 0);
         }
+        StartCoroutine(RushPlayer());
+        
+
     }
-    void RushPlayer()
+    public IEnumerator RushPlayer()
     {
-        if (currentRushTime > rushTimer)
+        isRushing = true;
+        StartRunningSound();
+        while (currentRushTime < rushTimer)
         {
-            ChooseRushDirection();
-            ResetTimers();
+            currentRushTime += Time.deltaTime;
+            rigidbody.linearVelocity = new Vector3(currentDirection * speed, rigidbody.linearVelocity.y, 0);
+            yield return null;
         }
-        currentRushTime += Time.deltaTime;
-        rigidbody.linearVelocity = new Vector3(currentDirection * speed, rigidbody.linearVelocity.y, 0);
+        EndRunningSound();
+        isRushing = false;
     }
     private void OnTriggerEnter(Collider other)
     {
@@ -91,10 +106,16 @@ public class WildBoar : Enemy
     {
         if(collision.gameObject.CompareTag("Player"))
         {
+            StopCoroutine(RushPlayer());
+            isRushing = false;
+            EndRunningSound();
             HitPlayer();
         }
-        else
+        else if (!collision.gameObject.CompareTag("Ground") && isRushing)
         {
+            StopCoroutine(RushPlayer());
+            isRushing = false;
+            EndRunningSound();
             HitSomething();
         }
     }
@@ -103,7 +124,7 @@ public class WildBoar : Enemy
         //Play animation
         rigidbody.linearVelocity = new Vector3(-currentDirection * speed * 0.5f, rigidbody.linearVelocity.y + 2, 0);
         ResetTimers();
-
+        AttackSound();
     }
     void HitPlayer()
     {
@@ -111,6 +132,7 @@ public class WildBoar : Enemy
         playerRigidbody.linearVelocity = new Vector3(currentDirection * speed * 2, rigidbody.linearVelocity.y + 3, 0);
         healthSystem.LooseHealth(damage);
         ResetTimers();
+        AttackSound();
     }
     void ResetTimers()
     {
@@ -122,5 +144,33 @@ public class WildBoar : Enemy
         //Play animation
         if (dropObjectOnDeath != null)
             dropObjectOnDeath.SetActive(true);
+    }
+    private void StartRunningSound()
+    {
+        if (SoundBank.Instance == null)
+            return;
+        if(!audioSource.isPlaying)
+        {
+            audioSource.clip = runningSound;
+            audioSource.loop = true;
+            audioSource.Play();
+        }
+
+    }
+    private void EndRunningSound()
+    {
+        if (SoundBank.Instance == null)
+            return;
+        if(audioSource.clip == runningSound)
+        {
+            audioSource.Stop();
+        }
+    }
+    private void AttackSound()
+    {
+        if (SoundBank.Instance == null)
+            return;
+
+        audioSource.PlayOneShot(attackSound);
     }
 }

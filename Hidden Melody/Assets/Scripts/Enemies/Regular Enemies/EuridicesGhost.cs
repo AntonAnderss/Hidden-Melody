@@ -19,7 +19,7 @@ public class EuridicesGhost : MonoBehaviour
     private bool isAttacking = false;
     private GameObject player;
     private HealthSystem healtSystem;
-    private int damage = 0;
+    private float damage = 0.3f;
     private List<GameObject> spawnedObjectsList;
     private Vector3 startPos;
     public bool IsAttacking
@@ -64,7 +64,7 @@ public class EuridicesGhost : MonoBehaviour
         //Debug.Log("Direction of player " + player.transform.right.x);
         if (player.transform.right.x != direction)
         {
-            healtSystem.LooseHealth(0.3f);
+            healtSystem.LooseHealth(damage);
         }
     }
     void SpawnObject()

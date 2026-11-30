@@ -1,5 +1,8 @@
 using UnityEngine;
-
+/*
+ * Author 
+ * Aditional functions added by: Clara Lönnkrans (Objects tagged note being able to collide), fixed its the objects right and not world right inmoveposition
+ */
 public class PlatfromButtonMoveX : MonoBehaviour
 {
     public Rigidbody PlatfromX;
@@ -17,7 +20,7 @@ public class PlatfromButtonMoveX : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") || other.CompareTag("Note"))
             isPressed = true;
     }
 
@@ -29,6 +32,6 @@ public class PlatfromButtonMoveX : MonoBehaviour
         timer += Time.fixedDeltaTime * moveSpeed;
 
         float x = Mathf.PingPong(timer, moveDistance);
-        PlatfromX.MovePosition(startPosition + Vector3.right * x);
+        PlatfromX.MovePosition(startPosition + PlatfromX.transform.right * x);
     }
 }

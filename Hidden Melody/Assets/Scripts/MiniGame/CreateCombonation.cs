@@ -21,6 +21,16 @@ public static class CreateCombinations
 
             case "Note Control":
                 return NoteControlAbility();
+
+            case "Light":
+                return LightAbility();
+
+            case "Note Swap":
+                return NoteSwap();
+
+            case "Trap":
+                return Trap();
+                
             default:
                 return null;
         }
@@ -87,6 +97,42 @@ public static class CreateCombinations
             new HitZone(0.15f,0.30f, Note.One),
             new HitZone(0.80f,0.99f,Note.Two),
             new HitZone(0.75f,0.90f,Note.Three)
+        }
+        );
+    }
+    public static HitCombination LightAbility()
+    {
+        return new HitCombination(
+        "Light",
+        new List<HitZone>
+        {
+            new HitZone(0.15f,0.30f, Note.Two),
+            new HitZone(0.80f,0.99f,Note.One),
+            new HitZone(0.75f,0.90f,Note.Three)
+        }
+        );
+    }
+    public static HitCombination NoteSwap()
+    {
+        return new HitCombination(
+        "Note Swap",
+        new List<HitZone>
+        {
+            new HitZone(0.15f,0.30f, Note.Two),
+            new HitZone(0.80f,0.99f,Note.One),
+            new HitZone(0.75f,0.90f,Note.Three)
+        }
+        );
+    }
+    public static HitCombination Trap()
+    {
+        return new HitCombination(
+        "Trap",
+        new List<HitZone>
+        {
+            new HitZone(0.15f,0.30f, Note.Three),
+            new HitZone(0.80f,0.99f,Note.Two),
+            new HitZone(0.75f,0.90f,Note.One)
         }
         );
     }
