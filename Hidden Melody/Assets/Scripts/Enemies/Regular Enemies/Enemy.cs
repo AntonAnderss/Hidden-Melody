@@ -2,30 +2,23 @@ using UnityEditor;
 using UnityEngine;
 
 /*
- * Author: Clara Lönnkrans
+ * Author: Clara Lönnkrans & Anton Andersson
  * 
 */
-public class Enemy : MonoBehaviour
+public abstract class Enemy : MonoBehaviour
 {
     [Header("Values")]
-    [SerializeField] protected int hp = 20;
+    [SerializeField] protected int hp = 1;
     [SerializeField] protected int damage = 1;
-
-    void Start()
-    {
-        
-    }
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
     public void TakeDamage(int hurt)
     {
         hp -= hurt;
+
+        if (hp <= 0)
+            KillEnemy();
     }
-    public void KillEnemy()
+    protected void KillEnemy()
     {
         //Play death animation
         Destroy(gameObject);

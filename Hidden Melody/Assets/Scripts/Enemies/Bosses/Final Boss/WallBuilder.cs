@@ -6,7 +6,7 @@ public class WallBuilder : MonoBehaviour
     [SerializeField] float top;
     [SerializeField] float bottom;
     float WallSize { get { return top - bottom; } }
-    [SerializeField] float holeProcentage; //Between 1 - 100, procentage of where the hole will be
+
 
     [Header("Array Related")]
     [SerializeField] int wallIndex = 0;
@@ -14,6 +14,8 @@ public class WallBuilder : MonoBehaviour
     float CurrentX {  get { return xPositions[wallIndex]; }}
     [SerializeField] float[] holePositions; 
     float CurrentHolePosition { get { return holePositions[wallIndex]; } }
+    [SerializeField] float[] holeProcentages; //Between 1 - 100, procentage of where the hole will be
+    float CurrentHoleProcentage { get { return holeProcentages[wallIndex]; } }
 
     void Start() { wallIndex = 0; }
 
@@ -42,7 +44,7 @@ public class WallBuilder : MonoBehaviour
 
         // Define hole
         float holeY = Mathf.Lerp(bottom, this.top, holePlacementProcentage);
-        float holeSize = WallSize * holeProcentage;
+        float holeSize = WallSize * CurrentHoleProcentage;
 
         //Build top wall
         float topWallBottom = holeY + (holeSize / 2.0f);

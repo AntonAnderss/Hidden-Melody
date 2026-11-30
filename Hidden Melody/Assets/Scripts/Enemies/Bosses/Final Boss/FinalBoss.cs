@@ -10,7 +10,7 @@ public enum FinalBossPhase
     Fight = 2
 }
 
-public class FinalBoss : MonoBehaviour
+public class FinalBoss : Enemy
 {
     [Header("Boss Properties")]
     [SerializeField] private FinalBossPhase phase;
@@ -68,5 +68,11 @@ public class FinalBoss : MonoBehaviour
     void FightPhase()
     {
         // Add fight here
+    }
+
+    void KillPlayer()
+    {
+        // Add player being able to kill the player here
+
     }
 }

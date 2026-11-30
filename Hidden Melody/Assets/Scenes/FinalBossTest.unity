@@ -1102,6 +1102,12 @@ MonoBehaviour:
   - 40
   - 50
   - 50
+  holeProcentages:
+  - 0.3
+  - 0.3
+  - 0.3
+  - 0.3
+  - 0.3
 --- !u!54 &808482785
 Rigidbody:
   m_ObjectHideFlags: 0
