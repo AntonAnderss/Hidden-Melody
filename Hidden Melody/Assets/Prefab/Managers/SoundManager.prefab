@@ -170,6 +170,12 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 0abd35744d439b240b201759643c5667, type: 3}
   - soundName: SirenSong
     sound: []
+  - soundName: PigSqueel
+    sound:
+    - {fileID: 8300000, guid: a5f9bdd51eaee1e419230fcd9acf1b0a, type: 3}
+  - soundName: AnimalRunning
+    sound:
+    - {fileID: 8300000, guid: 57f04b52231220b4683e40a1f8e0b488, type: 3}
   menuSounds:
   - soundName: PaperMovement
     sound:

@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c0b68cedfb05ed4ab1b96ab062dc51e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZoneEuridicesGhost
-  euridicePrefab: {fileID: 6898750375292737750, guid: 70a2c34d7daf06045b4d387543dcf8c0, type: 3}
+  euridicePrefab: {fileID: 6898750375292737750, guid: 0fb2df531b3447a44b59edfc30debe69, type: 3}
 --- !u!65 &1169246068613112322
 BoxCollider:
   m_ObjectHideFlags: 0

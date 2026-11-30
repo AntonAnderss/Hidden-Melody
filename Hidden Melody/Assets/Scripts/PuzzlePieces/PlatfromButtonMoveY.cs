@@ -1,5 +1,8 @@
 using UnityEngine;
-
+/*
+ * Author
+ * Aditional functions added by: Clara Lönnkrans (Objects tagged note being able to collide)
+ */
 public class PlatfromButtonMoveY : MonoBehaviour
 {
     public Rigidbody PlatfromX;
@@ -23,10 +26,11 @@ public class PlatfromButtonMoveY : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") || other.CompareTag("Note"))
+        {
             isPressed = true;
+        }
     }
-
     void FixedUpdate()
     {
         if (!isPressed)
