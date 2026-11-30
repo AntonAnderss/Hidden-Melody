@@ -11,6 +11,8 @@ TagManager:
   - DialogueBox
   - WallPiece
   - DialogueText
+  - Note
+  - Burnable
   layers:
   - Default
   - TransparentFX
