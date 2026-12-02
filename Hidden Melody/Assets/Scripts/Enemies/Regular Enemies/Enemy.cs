@@ -11,6 +11,7 @@ public abstract class Enemy : MonoBehaviour
     [SerializeField] protected int hp = 1;
     [SerializeField] protected int damage = 1;
 
+    public void DamagePlayer(Transform player) { player.GetComponent<HealthSystem>().LooseHealth(damage); }
     public void TakeDamage(int hurt)
     {
         hp -= hurt;

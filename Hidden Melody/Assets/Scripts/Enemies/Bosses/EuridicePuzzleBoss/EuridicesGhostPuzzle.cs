@@ -32,7 +32,7 @@ public class EuridicesGhostPuzzle : MonoBehaviour
     {
         if(isAttacking)
         {
-            transform.position = new Vector3(player.transform.position.x - 2, playerYPos + 0.5f, 0);
+            transform.position = new Vector3(player.transform.position.x - 2, player.transform.position.y + 0.5f, 0);
             CheckIsLooking();
         }
     }

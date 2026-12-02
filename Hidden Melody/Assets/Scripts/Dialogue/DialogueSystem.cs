@@ -25,6 +25,7 @@ public class DialogueSystem : MonoBehaviour
 
         //Prepares for starting dialogue
         currentData = data;
+        currentData.Reset();
         dialogueBox.SetActive(true);
         SetMapToDialogue();
         

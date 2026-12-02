@@ -17,7 +17,6 @@ public class InstrumentManager : MonoBehaviour
     public InputActionReference noteThree;
     public InputActionReference previousInstrument;
     public InputActionReference nextInstrument;
-    private AudioSource audioSource;
 
     [Header("Combination")]
     [SerializeField] public bool inCombination = false;
@@ -27,7 +26,6 @@ public class InstrumentManager : MonoBehaviour
 
     private void Start()
     {
-        audioSource = GetComponent<AudioSource>();
         combinationTimer = new Timer(combinationTime);
         ResetCombination();
     }
@@ -62,21 +60,9 @@ public class InstrumentManager : MonoBehaviour
     }
 
     /* Note Change*/
-    void NoteOne(InputAction.CallbackContext obj) 
-    {
-        if (obj.started)
-            PlayNote(Note.One); 
-    }
-    void NoteTwo(InputAction.CallbackContext obj) 
-    {
-        if (obj.started)
-            PlayNote(Note.Two); 
-    }
-    void NoteThree(InputAction.CallbackContext obj)
-    {
-        if (obj.started)
-            PlayNote(Note.Three); 
-    }
+    void NoteOne(InputAction.CallbackContext obj) { if (obj.started) PlayNote(Note.One); }
+    void NoteTwo(InputAction.CallbackContext obj) { if (obj.started) PlayNote(Note.Two); }
+    void NoteThree(InputAction.CallbackContext obj) { if (obj.started) PlayNote(Note.Three); }
 
     void PlayNote(Note n)
     {
@@ -90,21 +76,7 @@ public class InstrumentManager : MonoBehaviour
             if (CurrentInstrument.TryPlayCombination(n)) //If a combination is completed
                 CombinationPlayed();
     }
-    void CombinationPlayed()
-    {
-        shouldReset = true;
-        //noteSound();
-    }
-    private void noteSound()
-    {
-        AudioClip hitSound = SoundBank.Instance.GetNoteSound("note");
-        if (hitSound == null)
-        {
-            Debug.Log("No Sound");
-            return;
-        }
-        audioSource.PlayOneShot(hitSound);
-    }
+    void CombinationPlayed() { shouldReset = true; }
 
     /* Combination-based */
     void StartCombination() { inCombination = true; }
@@ -191,11 +163,7 @@ public class InstrumentManager : MonoBehaviour
 
         return i;
     }
-    public Instrument GetCurrentInstrument()
-    {
-        return instruments[currentInstrumentID];
-    }
-
+    public Instrument GetCurrentInstrument(){ return instruments[currentInstrumentID]; }
     public Instrument GetPreviousInstrument() { return instruments[GetPreviousInstrumentIndex()]; }
     public Instrument GetNextInstrument() { return instruments[GetNextInstrumentIndex()]; }
 }

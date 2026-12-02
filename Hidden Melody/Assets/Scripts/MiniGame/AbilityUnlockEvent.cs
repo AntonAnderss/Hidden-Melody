@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/* Changes made by: Anton
+ * Stopped minigame from being able to be played if the ability is unlocked or if it is already in progress
+ */
 public class AbilityUnlockEvent : MonoBehaviour
 {
     [SerializeField] private MiniGame miniGame;
@@ -11,9 +14,13 @@ public class AbilityUnlockEvent : MonoBehaviour
     {
         currentAbility = ability;
 
+        if (currentAbility.Unlocked || waitingForMiniGame)
+            return;
+
         HitCombination combination = CreateCombinations.GetCombination(ability.Name);
         if(combination == null)
         {
+            Debug.LogError("Combination could not be found for minigame");
             return;
         }
 

@@ -18,6 +18,7 @@ public class HealthSystem : MonoBehaviour
 {
     [Header("Health values")]
     private bool tickingDown = false;
+    public bool startWithMaxHealth = false;
     [SerializeField] private float maxHealth = 100;
     public float currentHealth;
     [SerializeField] private float loosePerSecond = 1f;
@@ -50,8 +51,11 @@ public class HealthSystem : MonoBehaviour
     }
     void Start()
     {
-        currentHealth = maxHealth;
-        currentHealthLevel = healthLevel.high;
+        if(startWithMaxHealth)
+        {
+            currentHealth = maxHealth;
+            currentHealthLevel = healthLevel.high;
+        }
 
         colorHPHigh = Color.yellowGreen;
         colorHPMedium = Color.orange;

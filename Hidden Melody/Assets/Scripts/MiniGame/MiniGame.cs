@@ -8,7 +8,10 @@ using UnityEditor.ShaderGraph.Internal;
 using NUnit.Framework.Constraints;
 using Unity.VisualScripting;
 
-
+/* Changes made by: Anton
+ * Removed disabling player controlls since this is already done by changing input maps
+ * Added a health variables for regaining and loosing
+ */
 public class MiniGame : MonoBehaviour
 {
 
@@ -23,8 +26,6 @@ public class MiniGame : MonoBehaviour
     [SerializeField] private Canvas miniGameCanvas;
     [SerializeField] private Image backgroundImage;
     [SerializeField] private Image fillImage;
-    [SerializeField] private PlayerMovement playerMovement;
-    [SerializeField] private GameObject abilityControllers;
     [SerializeField] private Rigidbody playerRb;
     [SerializeField] private StateMachine stateMachine;
     private Color backgroundColor;
@@ -32,11 +33,15 @@ public class MiniGame : MonoBehaviour
     private bool colorsSwapped = false;
     private bool reachedEnd = false;
     private int currentZoneIndex = 0;
-    [SerializeField] private HealthSystem healthSystem;
 
     public bool minigameCompleted { get; private set; }
     private HitCombination currentCombination;
     private bool minigameActive = false;
+
+    [Header("Health")]
+    [SerializeField] private HealthSystem healthSystem;
+    [SerializeField] float healthToRegain = 0f;
+    [SerializeField] float healthToLose = 5.0f;
 
     private void Start()
     {
@@ -53,12 +58,15 @@ public class MiniGame : MonoBehaviour
         minigameActive = true;
         reachedEnd = false;
         slider.value = 0f;
+
         // Force idle animation
         stateMachine.ForceIdle();
         stateMachine.enabled = false;
-        //Disable player controlls
-        playerMovement.enabled = false;
-        abilityControllers.SetActive(false);
+
+        // Changes input map
+        GameObject.FindGameObjectWithTag("Player").GetComponent<InputManager>().SetMapToMinigame();
+
+
         // Then stop the Rigidbody
         playerRb.linearVelocity = Vector3.zero;
         playerRb.angularVelocity = Vector3.zero;
@@ -153,7 +161,7 @@ public class MiniGame : MonoBehaviour
 
             Image correctImage = GetImageForNote(zone.requiredNote);
             correctImage.gameObject.SetActive(false);
-            healthSystem.RegainHealth(10f);
+            healthSystem.RegainHealth(healthToRegain);
 
             StartCoroutine(GreenVignette());
 
@@ -168,7 +176,7 @@ public class MiniGame : MonoBehaviour
         }
 
         platformerCamera.Shake(0.15f, 3f);
-        healthSystem.LooseHealth(5f);
+        healthSystem.LooseHealth(healthToLose);
     }
     private Image GetImageForNote(Note note)
     {
@@ -223,10 +231,9 @@ public class MiniGame : MonoBehaviour
         minigameCompleted = true;
         minigameActive = false;
 
-        //Enable player controlls
-        playerMovement.ResetMovementInput();
-        playerMovement.enabled = true;
-        abilityControllers.SetActive(true);
+        // Changes back to gameplay inputs
+        GameObject.FindGameObjectWithTag("Player").GetComponent<InputManager>().SetMapToGameplay();
+
 
         //Enable animation
         stateMachine.enabled = true;
