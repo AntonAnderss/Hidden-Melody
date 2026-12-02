@@ -145,6 +145,18 @@ MonoBehaviour:
   playerSounds:
   - soundName: PlayerHurt
     sound: []
+  - soundName: PlayerWalk
+    sound:
+    - {fileID: 8300000, guid: e94138d56addf48408843ce8e4868a9b, type: 3}
+  - soundName: PlayerRun
+    sound:
+    - {fileID: 8300000, guid: fbab72f7886f4c244a91498f92ca8fdc, type: 3}
+  - soundName: PlayerJump
+    sound:
+    - {fileID: 8300000, guid: 6e94decd361ee0c4481a163c3526f42b, type: 3}
+  - soundName: PlayerLand
+    sound:
+    - {fileID: 8300000, guid: 80d4265898c9f424b814197a28703b9c, type: 3}
   musicalNotes:
   - soundName: FluteJ
     sound: []
