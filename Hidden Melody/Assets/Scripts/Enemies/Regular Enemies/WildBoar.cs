@@ -139,11 +139,12 @@ public class WildBoar : Enemy
         currentRushTime = 0;
         currentCooldownTime = 0;
     }
-    void Killed()
+    public void KillEnemy()
     {
         //Play animation
         if (dropObjectOnDeath != null)
             dropObjectOnDeath.SetActive(true);
+        Destroy(gameObject);
     }
     private void StartRunningSound()
     {

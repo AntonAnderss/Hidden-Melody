@@ -23,4 +23,12 @@ public class TrapObject : MonoBehaviour
 
         Destroy(gameObject, trapTimer);
     }
+    private void OnCollisionEnter(Collision collision)
+    {
+        WildBoar boar = null;
+        if (collision.gameObject.TryGetComponent<WildBoar>(out boar))
+        {
+            boar.KillEnemy();
+        }
+    }
 }

@@ -274,6 +274,7 @@ public class PlayerMovement : MonoBehaviour
             if (contact.normal.y > 0.5f)
             {
                 grounded = true;
+                return;
 
                 if (waitingForLanding)
                 {
