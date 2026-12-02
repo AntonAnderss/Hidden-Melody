@@ -8,22 +8,15 @@ public class PlayerMovement : MonoBehaviour
     [Header("Inputs")]
     [SerializeField] InputActionReference leftInput;
     [SerializeField] bool walkingLeft = false;
-
-    //audio for jump and falling
-    [SerializeField] private AudioClip jumpAudio;
-    [SerializeField] private AudioClip landAudio;
-    private AudioSource jumpLandSource;
-    private bool waitingForLanding;
-
     void WalkLeft(InputAction.CallbackContext obj)
     {
-        if(obj.started)
+        if (obj.started)
         {
             walkingLeft = true;
             lastMoveDirection = -1;
         }
 
-        if(obj.canceled)
+        if (obj.canceled)
         {
             walkingLeft = false;
         }
@@ -60,7 +53,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] InputActionReference crouchInput;
     void Crouch(InputAction.CallbackContext obj) { crouching = !crouching; }
     [SerializeField] InputActionReference runInput;
-    void Run(InputAction.CallbackContext obj) 
+    void Run(InputAction.CallbackContext obj)
     {
         if (obj.started)
         {
@@ -78,16 +71,16 @@ public class PlayerMovement : MonoBehaviour
     void DecideMovementVector()
     {
         movementVector = Vector2.zero;
-        if(walkingLeft && walkingRight)
+        if (walkingLeft && walkingRight)
         {
-             //Nothing happens
+            //Nothing happens
         }
-        else if(walkingLeft)
+        else if (walkingLeft)
         {
             movementVector += Vector2.left * CurrentSpeed;
             transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
         }
-        else if(walkingRight)
+        else if (walkingRight)
         {
             movementVector += Vector2.right * CurrentSpeed;
             transform.localRotation = Quaternion.Euler(0f, 0f, 0f);
@@ -98,11 +91,6 @@ public class PlayerMovement : MonoBehaviour
         {
             movementVector += Vector2.up * jumpForce;
             grounded = false;
-
-            //plays jump auduio 
-            if (jumpAudio != null)
-                jumpLandSource.PlayOneShot(jumpAudio);
-
         }
     }
     [SerializeField] float zLevel = 0.0f;
@@ -111,7 +99,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float movementSpeed = 0.5f;
     [SerializeField] float maxMovementSpeed = 5.0f;
     [SerializeField] bool running = false;
-    public bool IsRunning { get { return running; } } 
+    public bool IsRunning { get { return running; } }
     [SerializeField] float runningMultiplier = 1.2f;
     [SerializeField] bool crouching = false;
     public bool IsCrouching { get { return crouching; } }
@@ -122,9 +110,9 @@ public class PlayerMovement : MonoBehaviour
         {
             if (IsCrouching)
                 return movementSpeed * crouchMultiplier;
-            else if(running)
+            else if (running)
                 return movementSpeed * runningMultiplier;
-            else 
+            else
                 return movementSpeed;
         }
     }
@@ -160,7 +148,7 @@ public class PlayerMovement : MonoBehaviour
     public int LastMoveDirection => lastMoveDirection;
 
     [Header("Unorganized")]
-    [SerializeField]private Rigidbody rb;
+    [SerializeField] private Rigidbody rb;
     public bool IsWalking { get { return walkingLeft || walkingRight; } }
 
     private void OnEnable()
@@ -192,26 +180,15 @@ public class PlayerMovement : MonoBehaviour
 
     void Start()
     {
-
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;
 
         height = capsuleCollider.height;
         center = capsuleCollider.center;
-
-        jumpLandSource = gameObject.AddComponent<AudioSource>();
-        jumpLandSource.playOnAwake = false;
-
     }
 
     private void FixedUpdate()
     {
-
-        //detects falling 
-        if (!IsGrounded && rb.linearVelocity.y < -0.1f)
-            waitingForLanding = true;
-
-
         //Make sure player doesn't move on z-axis
         if (transform.position.z != zLevel)
             transform.position = new Vector3(transform.position.x, transform.position.y, zLevel);
@@ -223,23 +200,23 @@ public class PlayerMovement : MonoBehaviour
         {
             DecideMovementVector();
 
-            if(movementVector.x == 0) //Isn't moving
+            if (movementVector.x == 0) //Isn't moving
                 rb.linearVelocity = new Vector3(rb.linearVelocity.x * drag, rb.linearVelocity.y + movementVector.y, 0); //Slow down
             else
-                rb.linearVelocity += new Vector3(movementVector.x, movementVector.y, 0l);
+                rb.linearVelocity += new Vector3(movementVector.x, movementVector.y, 0);
 
             movementVector = Vector2.zero;
 
-            if(rb.linearVelocity.x > MaxMovementSpeed)
+            if (rb.linearVelocity.x > MaxMovementSpeed)
             {
                 rb.linearVelocity = new Vector3(MaxMovementSpeed, rb.linearVelocity.y, 0);
             }
-            else if(rb.linearVelocity.x < -MaxMovementSpeed)
+            else if (rb.linearVelocity.x < -MaxMovementSpeed)
             {
                 rb.linearVelocity = new Vector3(-MaxMovementSpeed, rb.linearVelocity.y, 0);
             }
         }
-        
+
         //Crouch
         if (IsCrouching)
         {
@@ -274,15 +251,6 @@ public class PlayerMovement : MonoBehaviour
             if (contact.normal.y > 0.5f)
             {
                 grounded = true;
-                return;
-
-                if (waitingForLanding)
-                {
-                    waitingForLanding = false;
-
-                    if (landAudio != null)
-                        jumpLandSource.PlayOneShot(landAudio);
-                }
             }
         }
     }
@@ -291,6 +259,4 @@ public class PlayerMovement : MonoBehaviour
     {
         grounded = false;
     }
-
-
 }

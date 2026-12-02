@@ -173,7 +173,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5827450499748450947
 Transform:
   m_ObjectHideFlags: 0
@@ -345,6 +345,7 @@ MonoBehaviour:
   gameplayName: Gameplay
   minigameName: Minigame
   dialogueName: Dialogue
+  actions: {fileID: -944628639613478452, guid: 6e150c96200f49b43a21ccef23d2e641, type: 3}
   Input: {fileID: -6874789881140228997}
 --- !u!114 &-6874789881140228997
 MonoBehaviour:
@@ -371,9 +372,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_ActionEvents: []
-  m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
-  m_DefaultActionMap: Gameplay
+  m_NeverAutoSwitchControlSchemes: 1
+  m_DefaultControlScheme: Keyboard
+  m_DefaultActionMap: 32a6648a-f6f3-4ae1-b837-7141be94a9f9
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
 --- !u!114 &7562823935010374344
@@ -390,8 +391,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   leftInput: {fileID: 3007712213161953255, guid: 6e150c96200f49b43a21ccef23d2e641, type: 3}
   walkingLeft: 0
-  jumpAudio: {fileID: 0}
-  landAudio: {fileID: 0}
   rightInput: {fileID: 3725120687475763395, guid: 6e150c96200f49b43a21ccef23d2e641, type: 3}
   walkingRight: 0
   jumpInput: {fileID: -6163111718097429695, guid: 6e150c96200f49b43a21ccef23d2e641, type: 3}
@@ -450,8 +449,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a763760e368d89a41a208e5b1217b940, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthSystem
+  startWithMaxHealth: 0
   maxHealth: 100
-  currentHealth: 0
+  currentHealth: 70
   loosePerSecond: 0
   healthBar: {fileID: 0}
   fillImage: {fileID: 0}
@@ -504,7 +504,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56fadacc26722a949b18e060926733c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerRespawn
-  deathHeight: 1.65
+  deathHeight: -1e+24
 --- !u!54 &7276913724076990136
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1138,7 +1138,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1280869509965371021, guid: bfa0cad9e10c0914f960e39109e555d6, type: 3}
       propertyPath: m_VersionIndex
-      value: 127
+      value: 85
       objectReference: {fileID: 0}
     - target: {fileID: 3259360747770574918, guid: bfa0cad9e10c0914f960e39109e555d6, type: 3}
       propertyPath: m_Size.x

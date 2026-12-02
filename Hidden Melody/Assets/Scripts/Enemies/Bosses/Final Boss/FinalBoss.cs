@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.UIElements;
 
 public enum FinalBossPhase
 {
@@ -17,9 +18,15 @@ public class FinalBoss : Enemy
     public FinalBossPhase CurrentPhase { get { return phase; } }
 
     Rigidbody Rigidbody { get { return GetComponent<Rigidbody>(); } } 
+    Vector3 Postion { get { return transform.position; } }
 
     [Header("Chase phase")]
     [SerializeField] float chaseSpeed = 1.0f;
+
+    [Header("Fight phase")]
+    [SerializeField] bool reachedStart = false;
+    [SerializeField] Transform start;
+    public Vector3 StartingPosition { get { return start.position; } }
 
     [Header("External")]
     [SerializeField] WallBuilder wallBuilder = null;
@@ -41,14 +48,12 @@ public class FinalBoss : Enemy
             ChasePhase();
 
         if (phase == FinalBossPhase.Fight)
-            return;
+            FightPhase();
     }
 
     public void FixedUpdate()
     {
         // Everything related to rigid body here
-
-
     }
 
     public void StartBattle()
@@ -65,14 +70,41 @@ public class FinalBoss : Enemy
         Rigidbody.linearVelocity = new Vector3(chaseSpeed, 0, 0);
     }
 
+    public void StartFight() 
+    { 
+        phase = FinalBossPhase.Fight;
+        Rigidbody.linearVelocity = Vector3.zero;
+    }
+
     void FightPhase()
     {
+        // Start with going to the starting position
+        if (!reachedStart)
+            GoToFightStart();
+
         // Add fight here
+
     }
 
-    void KillPlayer()
+    void GoToFightStart()
     {
-        // Add player being able to kill the player here
+        // Checks if you have reache the start
+       if(Mathf.Abs(StartingPosition.x - Postion.x) < 0.1
+          &&
+          Mathf.Abs(StartingPosition.y - Postion.y) < 0.1)
+        {
+            reachedStart = true;
+            return;
+        }
 
     }
+
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.tag == "Player")
+            KillPlayer(other.GetComponent<HealthSystem>());
+    }
+
+    void KillPlayer(HealthSystem playerHealth) { playerHealth.LooseHealth(damage); }
 }
