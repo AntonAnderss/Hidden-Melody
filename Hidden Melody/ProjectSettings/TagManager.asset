@@ -12,6 +12,7 @@ TagManager:
   - WallPiece
   - Note
   - Ground
+  - Burnable
   layers:
   - Default
   - TransparentFX
@@ -19,7 +20,7 @@ TagManager:
   - Ground
   - Water
   - UI
-  - 
+  - Outline
   - 
   - 
   - 
