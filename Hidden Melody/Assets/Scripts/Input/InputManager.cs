@@ -13,11 +13,13 @@ public class InputManager : MonoBehaviour
     [SerializeField] string dialogueName = "Dialogue";
 
     [Header("References")]
+    [SerializeField] InputActionAsset actions;
     [SerializeField] PlayerInput Input;
 
-    private void Awake()
+    private void Start()
     {
         Input = GetComponent<PlayerInput>();
+        Input.actions = actions;
 
         SetMapToDialogue();
         SetMapToMinigame();
@@ -26,12 +28,23 @@ public class InputManager : MonoBehaviour
 
     void ChangeMap(string mapName)
     {
-        Input.DeactivateInput();
         Input.SwitchCurrentActionMap(mapName);
-        Input.ActivateInput();
     }
 
     public void SetMapToGameplay() { ChangeMap(gameplayName); }
     public void SetMapToMinigame() { ChangeMap(minigameName); }
     public void SetMapToDialogue() { ChangeMap(dialogueName ); }
+
+    public void SeeActiveMaps()
+    {
+        InputActionAsset actions = Input.actions;
+        string s = $"There are {actions.actionMaps.Count} maps\n";
+
+        foreach (InputActionMap map in actions.actionMaps)
+        {
+            s += $"{map.name}: {map.enabled}\n";
+        }
+
+        Debug.Log(s);
+    }
 }

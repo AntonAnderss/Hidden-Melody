@@ -55,7 +55,7 @@ public class SaveSystem : MonoBehaviour
         /* Create / Override file */
         using (FileStream fileStream = File.Create(Path))
         {
-            byte[] info = new UTF8Encoding(true).GetBytes("New File");
+            byte[] info = new UTF8Encoding(true).GetBytes("#Instruments\r\n#C = Collected, U = Uncollected\r\n#(Abilities) x = Unlocked, - = Locked\r\nIST01C---\r\nIST02C---\r\nIST03C---\r\n#Checkpoints\r\n#Bosses\r\n");
             fileStream.Write(info, 0, info.Length);
         }
     }
