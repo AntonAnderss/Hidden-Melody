@@ -61,11 +61,14 @@ public class SirenBossScript : MonoBehaviour
     }
     public void KillSiren()
     {
-        foreach(GameObject projectile in projectileList)
+        if (projectileList.Count > 0)
         {
-            if(projectile != null)
+            foreach (GameObject projectile in projectileList)
             {
-                Destroy(projectile.gameObject);
+                if (projectile != null)
+                {
+                    Destroy(projectile.gameObject);
+                }
             }
         }
         projectileList.Clear();

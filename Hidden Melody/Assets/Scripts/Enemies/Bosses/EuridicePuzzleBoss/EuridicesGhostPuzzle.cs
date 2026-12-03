@@ -12,7 +12,7 @@ public class EuridicesGhostPuzzle : MonoBehaviour
     private float direction;
     private GameObject player;
     private HealthSystem healtSystem;
-    private float damage = 4f;
+    [SerializeField] float damage = 3f;
     private float playerYPos;
     private Vector3 startPos;
     private bool isAttacking = false;
@@ -28,7 +28,7 @@ public class EuridicesGhostPuzzle : MonoBehaviour
         startPos = transform.position;
     }
 
-    void Update()
+    void FixedUpdate()
     {
         if(isAttacking)
         {
@@ -40,7 +40,7 @@ public class EuridicesGhostPuzzle : MonoBehaviour
     {
         if (player.transform.right.x != direction)
         {
-            healtSystem.LooseHealth(damage);
+            healtSystem.LooseHealth(damage * Time.deltaTime);
         }
     }
 

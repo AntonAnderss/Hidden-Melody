@@ -4,8 +4,6 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 /*
- * Fix the thing in Update Color
- * 
  * Author: Clara Lönnkrans
  * Script for the health system. Controlls the healthbar and spawns healtsystem boss. 
  * 
@@ -83,10 +81,7 @@ public class HealthSystem : MonoBehaviour
             if (currentHealthLevel != healthLevel.high)
             {
                 UpdateVignette();
-                if (currentHealthLevel == healthLevel.low)
-                {
-                    UpdateColor();
-                }
+                UpdateColor(); 
             }
 
             if (currentHealth > maxHealth / 2 && currentHealthLevel != healthLevel.high)
@@ -149,6 +144,7 @@ public class HealthSystem : MonoBehaviour
         fillImage.color = colorHPHigh;
         currentHealthLevel = healthLevel.high;
         vignette.intensity.value = 0;
+        colorAdjustments.saturation.value = 100;
     }
     void MediumHealth()
     {
@@ -168,7 +164,7 @@ public class HealthSystem : MonoBehaviour
     }
     void UpdateColor()
     {
-        colorAdjustments.saturation.value = -100 + (currentHealth * 5);
+        colorAdjustments.saturation.value = -100 + (currentHealth * 2);
     }
     
 }
