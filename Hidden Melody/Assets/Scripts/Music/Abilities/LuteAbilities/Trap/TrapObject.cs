@@ -4,24 +4,31 @@ public class TrapObject : MonoBehaviour
 {
     [SerializeField] private float launchForce = 5f;
     [SerializeField] private float trapTimer;
+    TrapController controller;
     private Rigidbody rb;
 
     private void Awake()
     {
+
         rb = GetComponent<Rigidbody>();
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+
+        Collider playerCollider = player.GetComponent<Collider>();
+        Collider trapCollider = GetComponent<Collider>();
+
+        Physics.IgnoreCollision(trapCollider, playerCollider);
+        Destroy(gameObject, trapTimer);
 
 
     }
 
     public void Activate()
     {
-        Debug.Log("Trap activate");
 
         rb.linearVelocity = Vector3.zero;
 
         rb.AddForce(Vector3.up * launchForce, ForceMode.Impulse);
 
-        Destroy(gameObject, trapTimer);
     }
     private void OnCollisionEnter(Collision collision)
     {

@@ -16,3 +16,4 @@ MonoBehaviour:
   Unlocked: 1
   Description: Heals the player by 40%
   Combination: 010000000200000003000000i
+  abilityPreview: {fileID: 32900000, guid: d46cd89d4c1763540a027e163c39da86, type: 3}

@@ -16,3 +16,4 @@ MonoBehaviour:
   Unlocked: 1
   Description: Swaps position with Note
   Combination: 020000000100000003000000i
+  abilityPreview: {fileID: 32900000, guid: 00da133bbee8a1242858d76a404e5e4e, type: 3}

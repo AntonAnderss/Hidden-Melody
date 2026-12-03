@@ -9,19 +9,15 @@ public class TrapController : MonoBehaviour
 
     public void UseTrap()
     {
-        // No trap placed yet
-        if (currentTrap == null)
-        {
+
             PlaceTrap();
-        }
-        else
-        {
-            ActivateTrap();
-        }
+        
+
     }
 
     private void PlaceTrap()
     {
+        if(currentTrap == null)
         currentTrap = Instantiate(trapPrefab,trapSpawnPoint.position,Quaternion.identity);
 
         Debug.Log("Trap placed");
@@ -38,6 +34,6 @@ public class TrapController : MonoBehaviour
 
         currentTrap = null;
 
-        Debug.Log("Trap activated");
+
     }
 }

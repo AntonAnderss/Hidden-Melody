@@ -16,3 +16,4 @@ MonoBehaviour:
   Unlocked: 1
   Description: Puts down a trap, use a second time to activate
   Combination: 030000000200000001000000i
+  abilityPreview: {fileID: 32900000, guid: 015f338513aaf1943b7120303aa0a34c, type: 3}
