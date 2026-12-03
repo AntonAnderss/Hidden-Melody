@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Game_Scenes/Hub.unity
     guid: 54de31bfbd1951e409258c70bdfd2a86
   - enabled: 1
-    path: Assets/Scenes/Game_Scenes/MainScene.unity
+    path: Assets/Scenes/Game_Scenes/Zone1.unity
     guid: e05ce5e8f96bea44ba94478c80a23674
   - enabled: 1
     path: Assets/Scenes/Game_Scenes/Zone2.unity
