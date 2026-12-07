@@ -7,9 +7,10 @@ public class Kraken : Enemy
     [SerializeField] private GameObject rockPrefab;
     [SerializeField] private GameObject barrelPrefab;
     [SerializeField] private Transform throwPoint;
-    [SerializeField] private HealthSystem healthSystem;
     [SerializeField] private float flightTime = 1.2f;
     [SerializeField] private float restTime = 2f;
+    [SerializeField] private BoatController boat;
+    private bool dead = false;
 
     private Transform player;
     private Renderer bodyRenderer;
@@ -28,15 +29,31 @@ public class Kraken : Enemy
 
     void Update()
     {
-        if (hp <= 0)
+        if (hp <= 0 && !dead)
         {
-            Destroy(gameObject);
+            Die();
         }
+    }
+    private void Die()
+    {
+        dead = true;
+
+        boat.StartMoving();
+
+        Destroy(gameObject);
     }
 
     public void Hit(int amount)
     {
+
         TakeDamage(amount);
+
+        if(hp  <= 0 && !dead)
+        {
+            Die();
+            return;
+        }
+
         StartCoroutine(Flash(Color.white));
     }
 

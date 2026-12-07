@@ -682,6 +682,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87c7631c568ed794b8f3807992d4f291, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AbilityUnlockEvent
+--- !u!114 &259506843 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2197064787179809494, guid: d9e6c45a2a1508e4187f2e534dabafa0, type: 3}
+  m_PrefabInstance: {fileID: 1657967652}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b95c8aca128bef84f873cae0fc54e11c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AbilityUnlockUI
 --- !u!1001 &265221411
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2986,6 +2997,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1681252904}
+    - target: {fileID: 105769168637507327, guid: ebdeba89657a52348abe27c00f3401ea, type: 3}
+      propertyPath: instrumentManager
+      value: 
+      objectReference: {fileID: 2088082050}
     - target: {fileID: 1556003235163986710, guid: ebdeba89657a52348abe27c00f3401ea, type: 3}
       propertyPath: m_Name
       value: Managers
@@ -3046,6 +3061,10 @@ PrefabInstance:
       propertyPath: stateMachine
       value: 
       objectReference: {fileID: 2088082054}
+    - target: {fileID: 6728844902134129535, guid: ebdeba89657a52348abe27c00f3401ea, type: 3}
+      propertyPath: abilityUnlockUI
+      value: 
+      objectReference: {fileID: 259506843}
     - target: {fileID: 6728844902134129535, guid: ebdeba89657a52348abe27c00f3401ea, type: 3}
       propertyPath: platformerCamera
       value: 

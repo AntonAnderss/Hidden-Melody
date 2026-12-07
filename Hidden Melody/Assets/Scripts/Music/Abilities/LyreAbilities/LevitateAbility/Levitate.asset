@@ -16,3 +16,4 @@ MonoBehaviour:
   Unlocked: 1
   Description: Makes a object levitate over the ground for a shot while.
   Combination: 030000000200000001000000i
+  abilityPreview: {fileID: 32900000, guid: 879ddb903ee45284880892ac09ee0411, type: 3}

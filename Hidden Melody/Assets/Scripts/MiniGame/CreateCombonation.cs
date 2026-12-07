@@ -30,6 +30,9 @@ public static class CreateCombinations
 
             case "Trap":
                 return Trap();
+
+            case "Heal":
+                return Heal();
                 
             default:
                 return null;
@@ -133,6 +136,18 @@ public static class CreateCombinations
             new HitZone(0.15f,0.30f, Note.Three),
             new HitZone(0.80f,0.99f,Note.Two),
             new HitZone(0.75f,0.90f,Note.One)
+        }
+        );
+    }
+    public static HitCombination Heal()
+    {
+        return new HitCombination(
+        "Heal",
+        new List<HitZone>
+        {
+            new HitZone(0.15f,0.30f, Note.One),
+            new HitZone(0.80f,0.99f,Note.Two),
+            new HitZone(0.75f,0.90f,Note.Three)
         }
         );
     }
