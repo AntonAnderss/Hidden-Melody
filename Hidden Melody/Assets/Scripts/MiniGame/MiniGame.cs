@@ -4,7 +4,6 @@ using UnityEngine.InputSystem;
 using System.Collections;
 using UnityEngine.Rendering;
 using System.Collections.Generic;
-using UnityEditor.ShaderGraph.Internal;
 using NUnit.Framework.Constraints;
 using Unity.VisualScripting;
 

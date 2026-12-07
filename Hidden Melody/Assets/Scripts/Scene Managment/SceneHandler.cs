@@ -28,7 +28,7 @@ public class SceneHandler : MonoBehaviour
     {
         { Level.MainMenu, "Start_Scene" },
         { Level.Hub, "Hub" },
-        { Level.ZoneOne, "MainScene" },
+        { Level.ZoneOne, "Zone1" },
         { Level.ZoneTwo, "Zone2" }
     };
 

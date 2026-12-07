@@ -1,5 +1,4 @@
-/* Author: Anton Andersson */
-using UnityEditor.Search;
+
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.InputSystem;
@@ -23,7 +22,16 @@ public class InstrumentManager : MonoBehaviour
     bool shouldReset = false;
     [SerializeField] float combinationTime = 1.5f;
     Timer combinationTimer;
-
+    private void Awake()
+    {
+        foreach (Instrument instrument in instruments)
+        {
+            foreach (Ability ability in instrument.abilities)
+            {
+                ability.Unlocked = false;
+            }
+        }
+    }
     private void Start()
     {
         combinationTimer = new Timer(combinationTime);
