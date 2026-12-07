@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UIElements;
@@ -30,6 +32,10 @@ public class FinalBoss : Enemy
     public Vector3 CurrentPosition { get { return positions[positionIndex]; ; } }
     [SerializeField] float moveSpeed = 7.0f;
     [SerializeField] GameObject player = null;
+    private Timer shootTimer;
+    private float shootingInterval = 1.5f;
+    public GameObject projectile;
+    bool shooting = false;
 
     [Header("External")]
     [SerializeField] WallBuilder wallBuilder = null;
@@ -37,6 +43,7 @@ public class FinalBoss : Enemy
     public void Start()
     {
         wallBuilder = GetComponent<WallBuilder>();
+        shootTimer = new Timer(shootingInterval);
     }
 
     // Boss logic
@@ -130,8 +137,30 @@ public class FinalBoss : Enemy
 
     void Shoot()
     {
-        //
+        if (shooting)
+            return;
+
+        if (!shootTimer.TargetTimeReached())
+            return;
+
+        StartCoroutine(ShootProjectiles(3));
     }
+
+    private IEnumerator ShootProjectiles(int amountOfProjectiles)
+    {
+        shooting = true;
+
+        for (int i = 0; i < amountOfProjectiles; i++)
+        {
+            GameObject newProjectile = projectile;
+            newProjectile.GetComponent<FinalBossProjectile>().SetTarget(player.transform.position);
+            newProjectile.transform.position = transform.position + newProjectile.GetComponent<FinalBossProjectile>().Direction;
+            Instantiate(newProjectile);
+            yield return new WaitForSeconds(0.4f);
+        }
+
+        shooting = false;
+    } 
 
 
     private void OnTriggerEnter(Collider other)
