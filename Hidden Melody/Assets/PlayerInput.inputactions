@@ -7,16 +7,6 @@
             "id": "32a6648a-f6f3-4ae1-b837-7141be94a9f9",
             "actions": [
                 {
-                    "name": "Jump",
-                    "type": "Button",
-                    "id": "d5d2e74f-6995-4e7d-81fc-59c305635722",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
                     "name": "Left",
                     "type": "Button",
                     "id": "72f9c108-4ad7-461f-8baa-12e20c736c37",
@@ -37,9 +27,49 @@
                     "priority": 0
                 },
                 {
+                    "name": "Sprint",
+                    "type": "Button",
+                    "id": "bc77ca3c-69ec-47e9-b3f1-c72dcd450368",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Jump",
+                    "type": "Button",
+                    "id": "d5d2e74f-6995-4e7d-81fc-59c305635722",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Crouch",
                     "type": "Button",
                     "id": "5ecccc54-0341-43ef-ab2c-685300253c05",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Previous Instrument",
+                    "type": "Button",
+                    "id": "f2f364d3-ee4f-4d9b-8bd3-6fd5517dffb7",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Next Instrument",
+                    "type": "Button",
+                    "id": "1946de26-51f2-46fc-8d39-704b5a5f9d89",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -77,36 +107,6 @@
                     "priority": 0
                 },
                 {
-                    "name": "Mode Change",
-                    "type": "Button",
-                    "id": "0e4795f3-3162-4e3c-8369-8b03aedd42ee",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "Previous Instrument",
-                    "type": "Button",
-                    "id": "f2f364d3-ee4f-4d9b-8bd3-6fd5517dffb7",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "Next Instrument",
-                    "type": "Button",
-                    "id": "1946de26-51f2-46fc-8d39-704b5a5f9d89",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
                     "name": "Interact",
                     "type": "Button",
                     "id": "d474d2d4-b5d6-4e27-aa95-127302d5c014",
@@ -117,29 +117,9 @@
                     "priority": 0
                 },
                 {
-                    "name": "Sprint",
-                    "type": "Button",
-                    "id": "bc77ca3c-69ec-47e9-b3f1-c72dcd450368",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
                     "name": "Pause",
                     "type": "Button",
                     "id": "fcf648c0-eb37-4675-8aec-84a610270428",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "Map",
-                    "type": "Button",
-                    "id": "13ce674c-00d1-4e58-bba1-f601c7c3a7f0",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -287,28 +267,6 @@
                     "processors": "",
                     "groups": "",
                     "action": "Pause",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "608acef4-08bc-4ca5-8cd1-7a78ed5d53ac",
-                    "path": "<Keyboard>/tab",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Mode Change",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "dddda01b-6664-49b1-8386-86fa24374c39",
-                    "path": "<Keyboard>/m",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Map",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

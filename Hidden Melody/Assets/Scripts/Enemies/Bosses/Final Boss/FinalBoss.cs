@@ -24,9 +24,12 @@ public class FinalBoss : Enemy
     [SerializeField] float chaseSpeed = 1.0f;
 
     [Header("Fight phase")]
-    [SerializeField] bool reachedStart = false;
-    [SerializeField] Transform start;
-    public Vector3 StartingPosition { get { return start.position; } }
+    [SerializeField] bool reachedPosition = false;
+    [SerializeField] Vector3[] positions;
+    [SerializeField] int positionIndex = 0;
+    public Vector3 CurrentPosition { get { return positions[positionIndex]; ; } }
+    [SerializeField] float moveSpeed = 7.0f;
+    [SerializeField] GameObject player = null;
 
     [Header("External")]
     [SerializeField] WallBuilder wallBuilder = null;
@@ -74,36 +77,85 @@ public class FinalBoss : Enemy
     { 
         phase = FinalBossPhase.Fight;
         Rigidbody.linearVelocity = Vector3.zero;
+
+        player = GameObject.FindGameObjectWithTag("Player");
     }
 
     void FightPhase()
     {
-        // Start with going to the starting position
-        if (!reachedStart)
-            GoToFightStart();
-
-        // Add fight here
-
+        // Checks if boss is in the correct position;
+        if(reachedPosition)
+        {
+            // Boss is standing still
+            Shoot(); // Shoots projectiles towards the player
+            
+        }
+        else
+        {
+            // Boss is moving to correct position
+            GoToPosition();
+        }
     }
 
-    void GoToFightStart()
+    void NextPosition()
+    {
+        if (reachedPosition == false)
+            return;
+
+        reachedPosition = false;
+
+        if (positionIndex + 1 >= positions.Length)
+            positionIndex = 0;
+        else
+            positionIndex++;
+    }
+
+    void GoToPosition()
     {
         // Checks if you have reache the start
-       if(Mathf.Abs(StartingPosition.x - Postion.x) < 0.1
+       if(Mathf.Abs(CurrentPosition.x - Postion.x) < 0.1
           &&
-          Mathf.Abs(StartingPosition.y - Postion.y) < 0.1)
-        {
-            reachedStart = true;
+          Mathf.Abs(CurrentPosition.y - Postion.y) < 0.1)
+       {
+            reachedPosition = true;
+            Rigidbody.linearVelocity = Vector3.zero;
             return;
-        }
+       }
 
+        Vector3 direction = (CurrentPosition - transform.position).normalized;
+        Vector3 linearVelocity = direction * moveSpeed;
+
+        Rigidbody.linearVelocity = new Vector3(linearVelocity.x, linearVelocity.y, 0);
+    }
+
+    void Shoot()
+    {
+        //
     }
 
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.tag == "Player")
-            KillPlayer(other.GetComponent<HealthSystem>());
+        // Custom trap handling, until it is handled in trap
+        if(other.TryGetComponent<TrapObject>(out TrapObject trap) == true)
+        {
+            TakeDamage(1);
+            Destroy(other);
+        }
+
+        // If object isn't player, nothing should happen
+        if (other.tag != "Player")
+            return;
+        
+        // If it is the player, act depending on what phase it is
+        if(CurrentPhase == FinalBossPhase.Chase)
+        {
+            KillPlayer(other.GetComponent<HealthSystem>()); // Kills the player
+        }
+        else if(CurrentPhase == FinalBossPhase.Fight)
+        {
+            NextPosition(); // Start moving into its next position
+        }
     }
 
     void KillPlayer(HealthSystem playerHealth) { playerHealth.LooseHealth(damage); }
