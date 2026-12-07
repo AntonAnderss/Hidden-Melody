@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Leap
   m_EditorClassIdentifier: Assembly-CSharp::MegaJump
   Name: Leap
-  Unlocked: 1
+  Unlocked: 0
   Description: Allows the player to leap far into the air.
   Combination: 030000000200000001000000i
   abilityPreview: {fileID: 32900000, guid: e2bee00c67f58f44c9dd80668d3572eb, type: 3}
