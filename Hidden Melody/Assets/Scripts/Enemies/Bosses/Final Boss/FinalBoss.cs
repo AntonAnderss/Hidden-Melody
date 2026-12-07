@@ -165,6 +165,14 @@ public class FinalBoss : Enemy
 
     private void OnTriggerEnter(Collider other)
     {
+        // Custom trap handling, until it is handled in trap
+        if (other.TryGetComponent<TrapObject>(out TrapObject trap) == true)
+        {
+            TakeDamage(trap.Damage);
+            Destroy(other);
+        }
+
+
         // If object isn't player, nothing should happen
         if (other.tag != "Player")
             return;

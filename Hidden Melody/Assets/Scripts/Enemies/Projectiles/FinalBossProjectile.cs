@@ -47,7 +47,7 @@ public class FinalBossProjectile : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.gameObject.tag == "Sheild")
+        if (other.gameObject.tag == "Sheild")
             Destroy(gameObject);
 
         if(other.gameObject.CompareTag("Player"))
