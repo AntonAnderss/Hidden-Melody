@@ -165,13 +165,6 @@ public class FinalBoss : Enemy
 
     private void OnTriggerEnter(Collider other)
     {
-        // Custom trap handling, until it is handled in trap
-        if(other.TryGetComponent<TrapObject>(out TrapObject trap) == true)
-        {
-            TakeDamage(1);
-            Destroy(other);
-        }
-
         // If object isn't player, nothing should happen
         if (other.tag != "Player")
             return;
@@ -188,4 +181,9 @@ public class FinalBoss : Enemy
     }
 
     void KillPlayer(HealthSystem playerHealth) { playerHealth.LooseHealth(damage); }
+    public override void TakeDamage(int hurt)
+    {
+        if(CurrentPhase == FinalBossPhase.Fight)
+            base.TakeDamage(hurt);
+    }
 }

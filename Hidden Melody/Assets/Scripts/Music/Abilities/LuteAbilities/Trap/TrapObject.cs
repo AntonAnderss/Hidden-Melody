@@ -2,40 +2,31 @@ using UnityEngine;
 
 public class TrapObject : MonoBehaviour
 {
-    [SerializeField] private float launchForce = 5f;
-    [SerializeField] private float trapTimer;
-    TrapController controller;
-    private Rigidbody rb;
+    [SerializeField] int damage = 1;
 
     private void Awake()
     {
-
-        rb = GetComponent<Rigidbody>();
         GameObject player = GameObject.FindGameObjectWithTag("Player");
 
         Collider playerCollider = player.GetComponent<Collider>();
         Collider trapCollider = GetComponent<Collider>();
 
         Physics.IgnoreCollision(trapCollider, playerCollider);
-        Destroy(gameObject, trapTimer);
-
-
     }
 
-    public void Activate()
-    {
-
-        rb.linearVelocity = Vector3.zero;
-
-        rb.AddForce(Vector3.up * launchForce, ForceMode.Impulse);
-
-    }
     private void OnCollisionEnter(Collision collision)
     {
-        WildBoar boar = null;
-        if (collision.gameObject.TryGetComponent<WildBoar>(out boar))
+        if (collision.gameObject.tag != "KillableEnemy")
+            return;
+
+        if(collision.gameObject.TryGetComponent<Enemy>(out Enemy e))
         {
-            boar.KillEnemy();
+            e.TakeDamage(damage);
+            Destroy(gameObject);
+        }
+        else
+        {
+            Debug.LogError("Doesnt find Enemy script");
         }
     }
 }

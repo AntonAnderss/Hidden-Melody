@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3854941417406842657}
   m_Layer: 0
   m_Name: Final Boss
-  m_TagString: Untagged
+  m_TagString: KillableEnemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -85,6 +85,8 @@ MonoBehaviour:
   - {x: 72, y: 8.5, z: 0}
   positionIndex: 0
   moveSpeed: 7
+  player: {fileID: 0}
+  projectile: {fileID: 1154796527606103849, guid: bf612dc4c3d51b24a81ef8d1265de58b, type: 3}
   wallBuilder: {fileID: 0}
 --- !u!114 &3854941417406842657
 MonoBehaviour:
