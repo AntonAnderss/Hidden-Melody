@@ -16,3 +16,4 @@ MonoBehaviour:
   Unlocked: 1
   Description: Let's the player take controll of a note that can be moved around without gravity.
   Combination: 010000000200000003000000i
+  abilityPreview: {fileID: 32900000, guid: 11f9693b1ec78524bb2b67944e7dc138, type: 3}

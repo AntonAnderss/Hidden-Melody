@@ -63,7 +63,7 @@ public class HealthSystem : MonoBehaviour
         globalVolume.profile.TryGet(out vignette);
         vignette.intensity.value = 0;
         globalVolume.profile.TryGet(out colorAdjustments);
-        colorAdjustments.saturation.value = 100;
+        colorAdjustments.saturation.value = 25;
 
         isPlayerDead = false;
         checkpoints = GetComponent<PlayerRespawn>();

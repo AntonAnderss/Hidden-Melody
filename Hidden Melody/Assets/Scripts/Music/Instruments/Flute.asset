@@ -15,10 +15,9 @@ MonoBehaviour:
   instrumentName: Flute
   icon: {fileID: 0}
   Collected: 1
-  Combination: 000000000000000000000000i
+  Combination: 010000000200000003000000i
   CombinationIndex: 0
   abilities:
   - {fileID: 11400000, guid: 7512f736316dfe84ca7c1c21ae3aabf8, type: 2}
   - {fileID: 11400000, guid: 9dffc6672febef549b37c867aaa20aec, type: 2}
   - {fileID: 11400000, guid: 69f9774efd3d8924eacdeb65078fe259, type: 2}
-  noteAbilities: []

@@ -50,7 +50,7 @@ public class StartMenu : MonoBehaviour
     public void ExitButton()
     {
         Application.Quit();
-        UnityEditor.EditorApplication.isPlaying = false;
+        //UnityEditor.EditorApplication.isPlaying = false;
     }
     private void PlaySound(string music)
     {

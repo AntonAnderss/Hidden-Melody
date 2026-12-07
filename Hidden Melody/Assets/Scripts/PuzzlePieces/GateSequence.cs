@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -38,15 +39,23 @@ public class GateSequence : MonoBehaviour
         if (opened)
             return;
 
+
         if (number != nextButton)
         {
             nextButton = 1;
+            for (int i = 0; i < lights.Count(); i++)
+            {
+                lights[i].SetActive(false);
+            }
+            lightsOrder = 0;
             //Debug.Log("Wrong order! Start again from button 1.");
             return;
         }
 
         //Debug.Log("Correct button: " + number);
         nextButton++;
+        lights[lightsOrder].SetActive(true);
+        lightsOrder++;
 
         if (nextButton > 3)
             opened = true;

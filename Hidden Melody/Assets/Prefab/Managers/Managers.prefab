@@ -201,6 +201,8 @@ MonoBehaviour:
   fillImage: {fileID: 6245273949507505015}
   playerRb: {fileID: 0}
   stateMachine: {fileID: 0}
+  abilityUnlockUI: {fileID: 0}
+  combinationName: 
   healthSystem: {fileID: 0}
   healthToRegain: 0
   healthToLose: 5

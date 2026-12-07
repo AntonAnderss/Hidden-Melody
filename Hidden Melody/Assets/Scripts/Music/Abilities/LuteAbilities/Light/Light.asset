@@ -16,3 +16,4 @@ MonoBehaviour:
   Unlocked: 1
   Description: Activates a cirlce or note to illuminate the nearby area and burn objects close enough
   Combination: 020000000100000003000000i
+  abilityPreview: {fileID: 32900000, guid: 8f36f340cc22a8347a98dbd9bbe507e8, type: 3}

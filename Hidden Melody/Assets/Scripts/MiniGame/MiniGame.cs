@@ -4,7 +4,6 @@ using UnityEngine.InputSystem;
 using System.Collections;
 using UnityEngine.Rendering;
 using System.Collections.Generic;
-using UnityEditor.ShaderGraph.Internal;
 using NUnit.Framework.Constraints;
 using Unity.VisualScripting;
 
@@ -28,11 +27,13 @@ public class MiniGame : MonoBehaviour
     [SerializeField] private Image fillImage;
     [SerializeField] private Rigidbody playerRb;
     [SerializeField] private StateMachine stateMachine;
+    [SerializeField]private AbilityUnlockUI abilityUnlockUI;
     private Color backgroundColor;
     private Color fillColor;
     private bool colorsSwapped = false;
     private bool reachedEnd = false;
     private int currentZoneIndex = 0;
+    public string combinationName;
 
     public bool minigameCompleted { get; private set; }
     private HitCombination currentCombination;
@@ -166,6 +167,7 @@ public class MiniGame : MonoBehaviour
             StartCoroutine(GreenVignette());
 
             currentZoneIndex++;
+            UpdateImages();
 
             if (currentZoneIndex >= currentCombination.zones.Count)
             {
@@ -217,12 +219,20 @@ public class MiniGame : MonoBehaviour
             // Hämta rätt bild beroende på vilken Note zonen använder
             Image correctImage = GetImageForNote(zone.requiredNote);
 
+            if (i == currentZoneIndex)
+            {
+                correctImage.color = Color.green;
+            }
+            else
+            {
+                correctImage.color = Color.black;
+            }
+
             RectTransform imageRect = correctImage.rectTransform;
 
             imageRect.anchoredPosition = position;
 
-            imageRect.localRotation =
-                Quaternion.Euler(0f, 0f, angle - 90f);
+            imageRect.localRotation = Quaternion.Euler(0f, 0f, angle - 90f);
         }
     }
 
@@ -234,6 +244,7 @@ public class MiniGame : MonoBehaviour
         // Changes back to gameplay inputs
         GameObject.FindGameObjectWithTag("Player").GetComponent<InputManager>().SetMapToGameplay();
 
+        abilityUnlockUI.ShowAbility(currentCombination.combinationName);
 
         //Enable animation
         stateMachine.enabled = true;
@@ -241,6 +252,7 @@ public class MiniGame : MonoBehaviour
         miniGameCanvas.gameObject.SetActive(false);
         greenCorrect.weight = 0f;
         currentCombination = null;
+        
     }
 
     private void ResetCombination()
