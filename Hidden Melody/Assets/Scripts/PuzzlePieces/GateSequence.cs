@@ -25,6 +25,7 @@ public class GateSequence : MonoBehaviour
         if (!opened)
             return;
 
+        
         rb.MovePosition(Vector3.MoveTowards(
             rb.position,
             openPosition,
