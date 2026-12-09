@@ -139,7 +139,7 @@ public class WildBoar : Enemy
         currentRushTime = 0;
         currentCooldownTime = 0;
     }
-    public void KillEnemy()
+    protected override void KillEnemy()
     {
         //Play animation
         if (dropObjectOnDeath != null)

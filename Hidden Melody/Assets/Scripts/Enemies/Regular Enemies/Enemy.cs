@@ -19,7 +19,7 @@ public abstract class Enemy : MonoBehaviour
         if (hp <= 0)
             KillEnemy();
     }
-    protected void KillEnemy()
+    protected virtual void KillEnemy()
     {
         //Play death animation
         Destroy(gameObject);
