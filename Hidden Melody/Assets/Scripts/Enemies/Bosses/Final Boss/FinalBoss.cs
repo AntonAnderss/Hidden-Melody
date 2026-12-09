@@ -169,7 +169,7 @@ public class FinalBoss : Enemy
         if (other.TryGetComponent<TrapObject>(out TrapObject trap) == true)
         {
             TakeDamage(trap.Damage);
-            Destroy(other);
+            Destroy(other.gameObject);
         }
 
 
