@@ -77,6 +77,10 @@ PrefabInstance:
       value: BurnableLeaves
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: c3182af3c4e8356448c6c34dc191b01c, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c3182af3c4e8356448c6c34dc191b01c, type: 3}
       propertyPath: m_TagString
       value: Burnable
       objectReference: {fileID: 0}
@@ -215,6 +219,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: c3182af3c4e8356448c6c34dc191b01c, type: 3}
       propertyPath: m_Name
       value: BurnableLeaves
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c3182af3c4e8356448c6c34dc191b01c, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: c3182af3c4e8356448c6c34dc191b01c, type: 3}
       propertyPath: m_TagString
