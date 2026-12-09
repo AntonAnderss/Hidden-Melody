@@ -3,6 +3,7 @@ using UnityEngine;
 public class TrapObject : MonoBehaviour
 {
     [SerializeField] int damage = 1;
+    public int Damage { get { return damage; } }
 
     private void Awake()
     {
@@ -18,6 +19,8 @@ public class TrapObject : MonoBehaviour
     {
         if (collision.gameObject.tag != "KillableEnemy")
             return;
+
+        Debug.Log("Found Enemy");
 
         if(collision.gameObject.TryGetComponent<Enemy>(out Enemy e))
         {
