@@ -12,14 +12,14 @@ public abstract class Enemy : MonoBehaviour
     [SerializeField] protected int damage = 1;
 
     public void DamagePlayer(Transform player) { player.GetComponent<HealthSystem>().LooseHealth(damage); }
-    public void TakeDamage(int hurt)
+    public virtual void TakeDamage(int hurt)
     {
         hp -= hurt;
 
         if (hp <= 0)
             KillEnemy();
     }
-    protected void KillEnemy()
+    protected virtual void KillEnemy()
     {
         //Play death animation
         Destroy(gameObject);

@@ -9,10 +9,12 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3340527139926702626}
+  - component: {fileID: 4294837987808104280}
   - component: {fileID: 3414581297044350805}
+  - component: {fileID: 3854941417406842657}
   m_Layer: 0
   m_Name: Final Boss
-  m_TagString: Untagged
+  m_TagString: KillableEnemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -33,6 +35,33 @@ Transform:
   - {fileID: 5656654036899168682}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!54 &4294837987808104280
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2539468962593659196}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 120
+  m_CollisionDetection: 0
 --- !u!114 &3414581297044350805
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45,12 +74,53 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c52002103f1310b4b9629433edaa2f9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FinalBoss
-  inBattle: 0
-  maxWallY: 10
-  minWallY: 0.5
-  wallX: 4.5
-  holeProcentage: 0.3
-  wallTime: 3
+  hp: 3
+  damage: 9999
+  phase: 0
+  chaseSpeed: 3
+  reachedPosition: 0
+  positions:
+  - {x: 75, y: 3.5, z: 0}
+  - {x: 68, y: 6.5, z: 0}
+  - {x: 72, y: 8.5, z: 0}
+  positionIndex: 0
+  moveSpeed: 7
+  player: {fileID: 0}
+  projectile: {fileID: 1154796527606103849, guid: bf612dc4c3d51b24a81ef8d1265de58b, type: 3}
+  wallBuilder: {fileID: 0}
+--- !u!114 &3854941417406842657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2539468962593659196}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc6cafcacf17bc6469670b3320d3d41d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WallSpawner
+  top: 10
+  bottom: 0.5
+  wallIndex: 0
+  xPositions:
+  - 15
+  - 25
+  - 35
+  - 45
+  - 55
+  holePositions:
+  - 50
+  - 60
+  - 40
+  - 50
+  - 50
+  holeProcentages:
+  - 0.3
+  - 0.3
+  - 0.3
+  - 0.3
+  - 0.3
 --- !u!1 &7574240964586829723
 GameObject:
   m_ObjectHideFlags: 0
@@ -79,7 +149,7 @@ Transform:
   m_GameObject: {fileID: 7574240964586829723}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.019, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -157,7 +227,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2

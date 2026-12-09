@@ -15,7 +15,7 @@ public class LinearProjectile : Projectile
     {
         startPosition = transform.position;
     }
-    void Update()
+    void FixedUpdate()
     {
         transform.position += direction * (speed * Time.deltaTime);
 

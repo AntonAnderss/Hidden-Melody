@@ -11,29 +11,19 @@ public class TrapController : MonoBehaviour
     {
 
             PlaceTrap();
-        
-
     }
 
     private void PlaceTrap()
     {
         if(currentTrap == null)
-        currentTrap = Instantiate(trapPrefab,trapSpawnPoint.position,Quaternion.identity);
-
-        Debug.Log("Trap placed");
-    }
-
-    private void ActivateTrap()
-    {
-        TrapObject trap = currentTrap.GetComponent<TrapObject>();
-
-        if (trap != null)
+            currentTrap = Instantiate(trapPrefab,trapSpawnPoint.position,Quaternion.identity);
+        else
         {
-            trap.Activate();
+            Destroy(currentTrap);
+            currentTrap = null;
+            currentTrap = Instantiate(trapPrefab, trapSpawnPoint.position, Quaternion.identity);
         }
 
-        currentTrap = null;
-
-
+        Debug.Log("Trap placed");
     }
 }
