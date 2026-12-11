@@ -1,18 +1,36 @@
 using UnityEngine;
 
-public class isPlayerMoving : MonoBehaviour
+public class PlayerAudio : MonoBehaviour
 {
 
-    public AudioSource PlayerWalking;
-    Rigidbody playerBody;
+    //public AudioSource PlayerWalking;
+    //Rigidbody playerBody;
 
 
-    PlayerMovement playermovement;
-    public AudioSource PlayerSprinting;
+    //PlayerMovement playermovement;
+    //public AudioSource PlayerSprinting;
+
+    private PlayerMovement playermovement;
+    private Rigidbody playerBody;
+    private AudioSource footsteps;
+    private AudioClip walkClip, runClip;
     void Start()
     {
         playermovement = GetComponent<PlayerMovement>();
         playerBody = GetComponent<Rigidbody>();
+
+        if (SoundBank.Instance == null)
+        {
+            enabled = false;
+            return;
+        }
+
+        walkClip = SoundBank.Instance.GetPlayerSound("PlayerWalk");
+        runClip = SoundBank.Instance.GetPlayerSound("PlayerRun");
+
+        footsteps = gameObject.AddComponent<AudioSource>();
+        footsteps.playOnAwake = false;
+        footsteps.loop = true;
     }
 
     void Update()
@@ -24,16 +42,18 @@ public class isPlayerMoving : MonoBehaviour
 
         bool isSprinting = playermovement.IsRunning && !playermovement.IsCrouching;
 
-        AudioSource currentSound = isSprinting ? PlayerSprinting : PlayerWalking;
-        AudioSource otherSound = isSprinting ? PlayerWalking : PlayerSprinting;
+        AudioClip clip = isSprinting ? runClip : walkClip;
 
-        if (otherSound.isPlaying)
-            otherSound.Stop();
+        if (footsteps.clip != clip)
+        {
+            footsteps.Stop();
+            footsteps.clip = clip;
+        }
 
-        if (isMoving && !currentSound.isPlaying)
-            currentSound.Play();
-        else if (!isMoving && currentSound.isPlaying)
-            currentSound.Stop();
+        if (isMoving && clip != null && !footsteps.isPlaying)
+            footsteps.Play();
+        else if (!isMoving && footsteps.isPlaying)
+            footsteps.Stop();
 
 
     }
