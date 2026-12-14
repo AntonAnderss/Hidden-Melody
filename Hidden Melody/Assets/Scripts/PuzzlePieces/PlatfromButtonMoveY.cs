@@ -33,12 +33,16 @@ public class PlatfromButtonMoveY : MonoBehaviour
     }
     void FixedUpdate()
     {
-        if (!isPressed)
+        if (!isPressed || moveDistance <= 0f)
             return;
 
 
         timer += Time.fixedDeltaTime * moveSpeed;
-        float y = Mathf.PingPong(timer, moveDistance);
+
+        //float y = Mathf.PingPong(timer, moveDistance);
+        float t = Mathf.PingPong(timer / moveDistance, 1f);
+        float y = Mathf.SmoothStep(0f, moveDistance, t);
+
         PlatfromX.MovePosition(startPosition + Vector3.up * y);
     }
 }
