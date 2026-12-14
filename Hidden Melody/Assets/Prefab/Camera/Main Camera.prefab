@@ -300,7 +300,7 @@ MonoBehaviour:
   target: {fileID: 0}
   occluderLayers:
     serializedVersion: 2
-    m_Bits: 63
+    m_Bits: 319
   occluderRadius: 0.5
   occludeWithTriggers: 0
   occluderAlpha: 0.3

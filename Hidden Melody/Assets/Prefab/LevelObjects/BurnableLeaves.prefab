@@ -95,9 +95,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c3182af3c4e8356448c6c34dc191b01c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8435409779684867829}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c3182af3c4e8356448c6c34dc191b01c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4942960111955443967}
   m_SourcePrefab: {fileID: 100100000, guid: c3182af3c4e8356448c6c34dc191b01c, type: 3}
 --- !u!1 &2509187046707591345 stripped
 GameObject:
@@ -118,27 +115,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BurnableObject
   fireEffectPrefab: {fileID: 1364508175748518, guid: c54fceec5f7d4b44f9dc266a7e5f1e69, type: 3}
   destroyDelay: 1
---- !u!65 &4942960111955443967
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2509187046707591345}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.12987997, y: 1.569612, z: 1.4241346}
-  m_Center: {x: 0.014908603, y: 0.6021669, z: 0.0005390362}
 --- !u!4 &2997634833493271051 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c3182af3c4e8356448c6c34dc191b01c, type: 3}
@@ -235,6 +211,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c3182af3c4e8356448c6c34dc191b01c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8323968707373180807}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c3182af3c4e8356448c6c34dc191b01c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8765930775463841510}
   m_SourcePrefab: {fileID: 100100000, guid: c3182af3c4e8356448c6c34dc191b01c, type: 3}
 --- !u!1 &3913659596181748957 stripped
 GameObject:
@@ -255,6 +234,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BurnableObject
   fireEffectPrefab: {fileID: 1364508175748518, guid: c54fceec5f7d4b44f9dc266a7e5f1e69, type: 3}
   destroyDelay: 1
+--- !u!64 &8765930775463841510
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3913659596181748957}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 8040610642880801747, guid: c3182af3c4e8356448c6c34dc191b01c, type: 3}
 --- !u!4 &4403337388043429479 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c3182af3c4e8356448c6c34dc191b01c, type: 3}

@@ -54,8 +54,8 @@ public class GateSequence : MonoBehaviour
 
         Debug.Log("Correct button: " + number);
         nextButton++;
-        //lights[lightsOrder].SetActive(true);
-        //lightsOrder++;
+        lights[lightsOrder].SetActive(true);
+        lightsOrder++;
 
         if (nextButton > 3)
             opened = true;
