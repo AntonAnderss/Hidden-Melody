@@ -301,6 +301,7 @@ GameObject:
   - component: {fileID: 1866974218548789253}
   - component: {fileID: 4091770797078328033}
   - component: {fileID: 5581677198555285027}
+  - component: {fileID: 2276786201101367791}
   - component: {fileID: 4097815432722541041}
   - component: {fileID: 7276913724076990136}
   m_Layer: 0
@@ -373,7 +374,7 @@ MonoBehaviour:
       m_Calls: []
   m_ActionEvents: []
   m_NeverAutoSwitchControlSchemes: 1
-  m_DefaultControlScheme: Keyboard
+  m_DefaultControlScheme: 
   m_DefaultActionMap: Gameplay
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
@@ -492,6 +493,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 61256bfef6fce1c4ea3f2124390e4d5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StateMachine
+--- !u!114 &2276786201101367791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4324143792862637006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d47578687bc511469e675bf2212b935, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAudio
 --- !u!114 &4097815432722541041
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -504,7 +517,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56fadacc26722a949b18e060926733c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerRespawn
-  deathHeight: -1e+24
+  deathHeight: 1.65
 --- !u!54 &7276913724076990136
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1138,7 +1151,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1280869509965371021, guid: bfa0cad9e10c0914f960e39109e555d6, type: 3}
       propertyPath: m_VersionIndex
-      value: 85
+      value: 127
       objectReference: {fileID: 0}
     - target: {fileID: 3259360747770574918, guid: bfa0cad9e10c0914f960e39109e555d6, type: 3}
       propertyPath: m_Size.x
