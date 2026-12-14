@@ -44,7 +44,7 @@ public class WildBoar : Enemy
         attackSound = SoundBank.Instance.GetEnemySound("PigSqueel");
         runningSound = SoundBank.Instance.GetEnemySound("AnimalRunning");
     }
-    void Update()
+    void FixedUpdate()
     {
         if(playerSpotted)
         {

@@ -22,7 +22,7 @@ public class Siren : MonoBehaviour
         healthSystem = player.GetComponent<HealthSystem>();
         projectileList = new List<GameObject>();
     }
-    private void Update()
+    private void FixedUpdate()
     {
         if(playerSpotted)
         {
