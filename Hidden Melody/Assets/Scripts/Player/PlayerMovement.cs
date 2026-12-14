@@ -8,6 +8,16 @@ public class PlayerMovement : MonoBehaviour
     [Header("Inputs")]
     [SerializeField] InputActionReference leftInput;
     [SerializeField] bool walkingLeft = false;
+
+
+    //audio for jump and falling
+    private AudioClip jumpAudio;
+    private AudioClip landAudio;
+    private AudioSource jumpLandSource;
+
+    private bool waitingForLanding;
+
+
     void WalkLeft(InputAction.CallbackContext obj)
     {
         if (obj.started)
@@ -70,6 +80,9 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] Vector2 movementVector;
     void DecideMovementVector()
     {
+
+     
+
         movementVector = Vector2.zero;
         if (walkingLeft && walkingRight)
         {
@@ -91,6 +104,16 @@ public class PlayerMovement : MonoBehaviour
         {
             movementVector += Vector2.up * jumpForce;
             grounded = false;
+
+
+            //temp lien for testing
+           // Debug.Log($"Jump on {name} | Bank={SoundBank.Instance} | Jump={jumpAudio} | Land={landAudio}", this);
+
+            //plays jump auduio 
+            if (jumpAudio != null)
+                jumpLandSource.PlayOneShot(jumpAudio);
+
+
         }
     }
     [SerializeField] float zLevel = 0.0f;
@@ -185,6 +208,18 @@ public class PlayerMovement : MonoBehaviour
 
         height = capsuleCollider.height;
         center = capsuleCollider.center;
+
+
+        jumpLandSource = gameObject.AddComponent<AudioSource>();
+        jumpLandSource.playOnAwake = false;
+
+        if (SoundBank.Instance != null)
+        {
+            jumpAudio = SoundBank.Instance.GetPlayerSound("PlayerJump");
+            landAudio = SoundBank.Instance.GetPlayerSound("PlayerLand");
+        }
+
+
     }
 
     private void FixedUpdate()
