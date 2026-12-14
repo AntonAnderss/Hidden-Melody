@@ -7,36 +7,25 @@ public class SequenceButton : MonoBehaviour
 
     private bool pressedThisLanding;
 
-    void OnCollisionEnter(Collision collision)
-    {
-        CheckLanding(collision);
-    }
+    private int playerCollidersInside;
 
-    void OnCollisionStay(Collision collision)
+    void OnTriggerEnter(Collider other)
     {
-        CheckLanding(collision);
-    }
-
-    void CheckLanding(Collision collision)
-    {
-        if (pressedThisLanding || gate == null ||
-            !collision.gameObject.CompareTag("Player"))
+        if (!other.CompareTag("Player") || other.isTrigger)
             return;
 
-        foreach (ContactPoint contact in collision.contacts)
-        {
-            if (contact.normal.y < -0.5f)
-            {
-                pressedThisLanding = true;
-                gate.PressButton(buttonNumber);
-                return;
-            }
-        }
+        playerCollidersInside++;
+
+        if (playerCollidersInside == 1 && gate != null)
+            gate.PressButton(buttonNumber);
     }
 
-    void OnCollisionExit(Collision collision)
+    void OnTriggerExit(Collider other)
     {
-        if (collision.gameObject.CompareTag("Player"))
-            pressedThisLanding = false;
+        if (other.CompareTag("Player") && !other.isTrigger
+            && playerCollidersInside > 0)
+        {
+            playerCollidersInside--;
+        }
     }
 }
