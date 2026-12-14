@@ -70,7 +70,7 @@ public class HealthSystem : MonoBehaviour
 
     }
 
-    void Update()
+    void FixedUpdate()
     {
         if(isPlayerDead == false)
         {

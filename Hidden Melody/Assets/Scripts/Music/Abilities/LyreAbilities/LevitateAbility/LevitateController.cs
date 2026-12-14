@@ -16,6 +16,7 @@ public class LevitateController : MonoBehaviour
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
+        rb.isKinematic = true;
 
         originalConstraints = rb.constraints;
     }
@@ -30,9 +31,11 @@ public class LevitateController : MonoBehaviour
 
     private IEnumerator LiftObject()
     {
+        Debug.Log("lift Objects");
         levitating = true;
 
         rb.useGravity = false;
+        rb.isKinematic = false;
 
         float targetHeight = transform.position.y + liftHeight;
 
@@ -53,6 +56,7 @@ public class LevitateController : MonoBehaviour
         // Restore normal physics
         rb.constraints = originalConstraints;
         rb.useGravity = true;
+        rb.isKinematic = true;
 
         levitating = false;
     }

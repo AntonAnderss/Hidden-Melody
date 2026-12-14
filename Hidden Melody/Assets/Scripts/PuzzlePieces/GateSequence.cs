@@ -26,6 +26,7 @@ public class GateSequence : MonoBehaviour
         if (!opened)
             return;
 
+        
         rb.MovePosition(Vector3.MoveTowards(
             rb.position,
             openPosition,
@@ -47,11 +48,11 @@ public class GateSequence : MonoBehaviour
                 lights[i].SetActive(false);
             }
             lightsOrder = 0;
-            //Debug.Log("Wrong order! Start again from button 1.");
+            Debug.Log("Wrong order! Start again from button 1.");
             return;
         }
 
-        //Debug.Log("Correct button: " + number);
+        Debug.Log("Correct button: " + number);
         nextButton++;
         lights[lightsOrder].SetActive(true);
         lightsOrder++;
