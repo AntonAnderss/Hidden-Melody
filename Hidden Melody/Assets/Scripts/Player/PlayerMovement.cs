@@ -40,7 +40,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] bool shouldJump = false;
     void Jump(InputAction.CallbackContext obj)
     {
-        if (obj.started)
+        // If pressed jump and doesn't have a positivit velocity in the y-axis
+        if (obj.started && rb.linearVelocity.y <= 0.0f)
         {
             shouldJump = true;
         }
@@ -91,6 +92,7 @@ public class PlayerMovement : MonoBehaviour
         {
             movementVector += Vector2.up * jumpForce;
             grounded = false;
+            shouldJump = false;
         }
     }
     [SerializeField] float zLevel = 0.0f;
@@ -251,6 +253,7 @@ public class PlayerMovement : MonoBehaviour
             if (contact.normal.y > 0.5f)
             {
                 grounded = true;
+                return;
             }
         }
     }
