@@ -42,13 +42,13 @@ public class EuridicesGhost : MonoBehaviour
         //Debug.Log("playerpos :" + player.transform.position.y);
     }
 
-    void Update()
+    void FixedUpdate()
     {
         if (isAttacking)
         {
 
             transform.position += new Vector3(direction * speed * Time.deltaTime, 0, 0);
-            CheckIsLooking();
+            //CheckIsLooking();
 
             spawningTimer += Time.deltaTime;
             if (spawningTimer > spawningTime)

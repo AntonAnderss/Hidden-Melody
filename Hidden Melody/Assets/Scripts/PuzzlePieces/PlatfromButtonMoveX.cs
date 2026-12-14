@@ -20,8 +20,23 @@ public class PlatfromButtonMoveX : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+
         if (other.CompareTag("Player") || other.CompareTag("Note"))
             isPressed = true;
+
+
+        if (isPressed || !other.CompareTag("Player"))
+            return;
+
+        isPressed = true;
+
+        if (SoundBank.Instance != null)
+        {
+            AudioClip clip = SoundBank.Instance.GetOtherSound("ButtonPress");
+            if (clip != null)
+                GetComponent<AudioSource>().PlayOneShot(clip);
+        }
+
     }
 
     void FixedUpdate()

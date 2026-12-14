@@ -374,7 +374,7 @@ MonoBehaviour:
   m_ActionEvents: []
   m_NeverAutoSwitchControlSchemes: 1
   m_DefaultControlScheme: Keyboard
-  m_DefaultActionMap: 32a6648a-f6f3-4ae1-b837-7141be94a9f9
+  m_DefaultActionMap: Gameplay
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
 --- !u!114 &7562823935010374344
@@ -409,7 +409,7 @@ MonoBehaviour:
   capsuleCollider: {fileID: 4091770797078328033}
   height: 0
   center: {x: 0, y: 0, z: 0}
-  jumpForce: 3.5
+  jumpForce: 7
   grounded: 0
   dashController: {fileID: 7560994398924433994}
   rb: {fileID: 7276913724076990136}

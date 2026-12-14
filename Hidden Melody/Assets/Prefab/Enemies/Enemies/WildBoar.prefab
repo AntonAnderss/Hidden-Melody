@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 3398875129507232794}
   m_Layer: 0
   m_Name: WildBoar
-  m_TagString: Untagged
+  m_TagString: KillableEnemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -98,7 +98,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9832f0f70f41e5f4fa5c631122cd16fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WildBoar
-  hp: 20
+  hp: 1
   damage: 10
   dropObjectOnDeath: {fileID: 0}
 --- !u!136 &-7467711403518574837

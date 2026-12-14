@@ -23,7 +23,7 @@ public class TonedeafBardScript : Enemy
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         timeSinceLastProjectile += Time.deltaTime;
         if (currentProjectile == null && timeSinceLastProjectile > projectileTimer)
