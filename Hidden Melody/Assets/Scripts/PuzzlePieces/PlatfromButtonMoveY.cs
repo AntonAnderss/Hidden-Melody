@@ -26,9 +26,21 @@ public class PlatfromButtonMoveY : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        if (isPressed)
+            return;
+
         if (other.CompareTag("Player") || other.CompareTag("Note"))
         {
             isPressed = true;
+
+            // Pressbutotn sound 
+            if (SoundBank.Instance != null)
+            {
+                AudioClip clip = SoundBank.Instance.GetOtherSound("ButtonPresssed");
+
+                if (clip != null)
+                    GetComponent<AudioSource>().PlayOneShot(clip);
+            }
         }
     }
     void FixedUpdate()
