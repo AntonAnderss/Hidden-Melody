@@ -17,7 +17,20 @@ public class SequenceButton : MonoBehaviour
         playerCollidersInside++;
 
         if (playerCollidersInside == 1 && gate != null)
+        {
             gate.PressButton(buttonNumber);
+
+            if (SoundBank.Instance != null)
+            {
+                AudioClip clip = SoundBank.Instance.GetOtherSound("ButtonPresssed");
+
+                if (clip != null)
+                    GetComponent<AudioSource>().PlayOneShot(clip);
+            }
+        }
+
+
+
     }
 
     void OnTriggerExit(Collider other)
