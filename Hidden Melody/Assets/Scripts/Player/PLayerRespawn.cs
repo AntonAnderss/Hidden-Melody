@@ -1,5 +1,10 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
+
+/*Author
+ * Sound added by Clara Lönnkrans
+*/
 public class PlayerRespawn : MonoBehaviour
 {
     public float deathHeight = -10f;
@@ -7,6 +12,7 @@ public class PlayerRespawn : MonoBehaviour
     private Vector3 checkpoint;
 
     private Rigidbody rb;
+    [SerializeField] AudioSource audioSource;
 
     void Start()
     {
@@ -23,12 +29,29 @@ public class PlayerRespawn : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Checkpoint"))
+        {
+            PlayCheckpointSound();
             checkpoint = rb.position + Vector3.up * 0.2f;
+        }
+            
     }
 
     public void Respawn()
     {
         rb.linearVelocity = Vector3.zero;
         rb.position = checkpoint;
+    }
+    private void PlayCheckpointSound()
+    {
+        if (SoundBank.Instance == null)
+            return;
+
+        AudioClip sound = SoundBank.Instance.GetOtherSound("Checkpoint");
+        if (sound == null)
+        {
+            Debug.Log("No Sound");
+            return;
+        }
+        audioSource.PlayOneShot(sound);
     }
 }

@@ -72,9 +72,6 @@ public class PlatformCarry : MonoBehaviour
                 supports.Add(collision.collider);
                 return;
             }
-
-
-            
         }
 
         supports.Remove(collision.collider);

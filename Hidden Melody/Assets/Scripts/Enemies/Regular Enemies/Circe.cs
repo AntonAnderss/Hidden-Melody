@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.Audio;
 using Random = UnityEngine.Random;
 
 /*Author: Clara Lönnkrans
@@ -22,6 +23,7 @@ public class EuridicesGhost : MonoBehaviour
     private float damage = 0.3f;
     private List<GameObject> spawnedObjectsList;
     private Vector3 startPos;
+    private AudioSource audioSource;
     public bool IsAttacking
     {
         set { isAttacking = value; }
@@ -36,7 +38,7 @@ public class EuridicesGhost : MonoBehaviour
         player = GameObject.FindGameObjectWithTag("Player");
         healtSystem = player.GetComponent<HealthSystem>();
         startPos = transform.position;
-        
+        audioSource = GetComponent<AudioSource>();
 
         //Debug.Log("pos :" + startPos.y);
         //Debug.Log("playerpos :" + player.transform.position.y);
@@ -69,6 +71,7 @@ public class EuridicesGhost : MonoBehaviour
     }
     void SpawnObject()
     {
+        PlaySummonSound();
         int i = Random.Range(0, spawnableObjects.Length);
         GameObject spawnObject = spawnableObjects[i].prefabObject;
         spawnedObjectsList.Add(Instantiate(spawnObject, new Vector3(player.transform.position.x + (direction * 3.5f), transform.position.y + spawnableObjects[i].yPosition, 0), Quaternion.identity));
@@ -109,5 +112,18 @@ public class EuridicesGhost : MonoBehaviour
             yield return null;
         }
         Destroy(gameObject);
+    }
+    private void PlaySummonSound()
+    {
+        if (SoundBank.Instance == null)
+            return;
+
+        AudioClip sound = SoundBank.Instance.GetEnemySound("CirceSummon");
+        if (sound == null)
+        {
+            Debug.Log("No Sound");
+            return;
+        }
+        audioSource.PlayOneShot(sound);
     }
 }

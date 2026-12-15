@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class EuridicePuzzleZone : MonoBehaviour
 {
@@ -6,11 +8,15 @@ public class EuridicePuzzleZone : MonoBehaviour
     private GameObject euridiceSpawned;
     EuridicesGhostPuzzle euridiceScript;
     private int direction;
+    private AudioSource audioSource;
+
 
     private void OnTriggerEnter(Collider other)
     {
+        audioSource = GetComponent<AudioSource>();
         if (other.gameObject.CompareTag("Player"))
         {
+            StartCoroutine(PlaySoundLoop());
             direction = (int)GameObject.FindGameObjectWithTag("Player").transform.right.x;
             Debug.Log(" player Direction " + direction);
             if (euridiceSpawned == null)
@@ -37,7 +43,31 @@ public class EuridicePuzzleZone : MonoBehaviour
             {
                 euridiceScript.StopCoroutine(euridiceScript.RiseFromBelow());
                 euridiceScript.StartCoroutine(euridiceScript.Sink());
+                
             }
+            StopCoroutine(PlaySoundLoop());
         }
+    }
+    public IEnumerator PlaySoundLoop()
+    {
+        Debug.Log("EuridiceSound");
+        while (true)
+        {
+            PlaySpawnSound("EuridiceSong");
+            yield return new WaitForSeconds(7);
+        }
+    }
+    private void PlaySpawnSound(string playSound)
+    {
+        if (SoundBank.Instance == null)
+            return;
+
+        AudioClip sound = SoundBank.Instance.GetEnemySound(playSound);
+        if (sound == null)
+        {
+            Debug.Log("No Sound");
+            return;
+        }
+        audioSource.PlayOneShot(sound);
     }
 }

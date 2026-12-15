@@ -180,14 +180,36 @@ MonoBehaviour:
   - soundName: BadNoteHit
     sound:
     - {fileID: 8300000, guid: 0abd35744d439b240b201759643c5667, type: 3}
-  - soundName: SirenSong
-    sound: []
+  - soundName: ChoireSong
+    sound:
+    - {fileID: 8300000, guid: d68f760399f59354aa01fa8535117c31, type: 3}
   - soundName: PigSqueel
     sound:
     - {fileID: 8300000, guid: a5f9bdd51eaee1e419230fcd9acf1b0a, type: 3}
   - soundName: AnimalRunning
     sound:
     - {fileID: 8300000, guid: 57f04b52231220b4683e40a1f8e0b488, type: 3}
+  - soundName: EuridiceSong
+    sound:
+    - {fileID: 8300000, guid: 9c9c01e7caa1394479af8e7d763ba323, type: 3}
+  - soundName: EuridiceScream
+    sound:
+    - {fileID: 8300000, guid: dd729a782241deb40986c994680a1b59, type: 3}
+  - soundName: 3VoiceChoireSong
+    sound:
+    - {fileID: 8300000, guid: 1de62fdc036803944bdc1c33ec71ea2f, type: 3}
+  - soundName: Bite
+    sound:
+    - {fileID: 8300000, guid: 9fde216773613d84f95ce4cf0affd273, type: 3}
+  - soundName: CirceMusic
+    sound:
+    - {fileID: 8300000, guid: 1efc7ba0413ed7b418a3fe2a366b4b27, type: 3}
+  - soundName: CirceSummon
+    sound:
+    - {fileID: 8300000, guid: b260003dee6d5c44ca6b2089fe116aeb, type: 3}
+  - soundName: SirenScream
+    sound:
+    - {fileID: 8300000, guid: ab2e95537b1a8ec488ad577a10fbcf3c, type: 3}
   menuSounds:
   - soundName: PaperMovement
     sound:
@@ -202,7 +224,8 @@ MonoBehaviour:
   - soundName: OpenBook
     sound: []
   otherSounds:
-  - soundName: UnlockedCheckpoint
-    sound: []
+  - soundName: Checkpoint
+    sound:
+    - {fileID: 8300000, guid: dfb67effb216ef641a415641e940acd6, type: 3}
   - soundName: PickUpCollectable
     sound: []

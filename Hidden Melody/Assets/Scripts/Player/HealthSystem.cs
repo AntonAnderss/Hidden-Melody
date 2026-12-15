@@ -19,7 +19,7 @@ public class HealthSystem : MonoBehaviour
     public bool startWithMaxHealth = false;
     [SerializeField] private float maxHealth = 100;
     public float currentHealth;
-    [SerializeField] private float loosePerSecond = 1f;
+    private float loosePerSecond = 2f;
 
     private healthLevel currentHealthLevel; //used for healthbar color
     private PlayerRespawn checkpoints;
@@ -33,6 +33,8 @@ public class HealthSystem : MonoBehaviour
     private Vignette vignette;
     private ColorAdjustments colorAdjustments;
     private Color colorHPHigh, colorHPMedium, colorHPLow;
+    private float timeSinceLostHealth = 0;
+    private float invincibilityTimer = 0.8f;
 
     [Header("Canvas")]
     [SerializeField] LostLifeUI lostLifeCanvas;
@@ -63,7 +65,7 @@ public class HealthSystem : MonoBehaviour
         globalVolume.profile.TryGet(out vignette);
         vignette.intensity.value = 0;
         globalVolume.profile.TryGet(out colorAdjustments);
-        colorAdjustments.saturation.value = 25;
+        colorAdjustments.saturation.value = 50;
 
         isPlayerDead = false;
         checkpoints = GetComponent<PlayerRespawn>();
@@ -74,6 +76,7 @@ public class HealthSystem : MonoBehaviour
     {
         if(isPlayerDead == false)
         {
+            timeSinceLostHealth += Time.deltaTime;
             if (tickingDown)
             {
                 LooseHealth(loosePerSecond * Time.deltaTime);
@@ -106,9 +109,13 @@ public class HealthSystem : MonoBehaviour
     }
     public void LooseHealth (float damage)
     {
-        currentHealth -= damage;
-        if (currentHealth < 0)
-        {  currentHealth = 0; }
+        if(timeSinceLostHealth > invincibilityTimer)
+        {
+            timeSinceLostHealth = 0;
+            currentHealth -= damage;
+            if (currentHealth < 0)
+            { currentHealth = 0; }
+        }
     }
     public void RegainAllHealth()
     {
@@ -144,7 +151,7 @@ public class HealthSystem : MonoBehaviour
         fillImage.color = colorHPHigh;
         currentHealthLevel = healthLevel.high;
         vignette.intensity.value = 0;
-        colorAdjustments.saturation.value = 100;
+        colorAdjustments.saturation.value = 50;
     }
     void MediumHealth()
     {
