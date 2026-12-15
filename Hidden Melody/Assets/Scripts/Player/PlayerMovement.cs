@@ -8,16 +8,6 @@ public class PlayerMovement : MonoBehaviour
     [Header("Inputs")]
     [SerializeField] InputActionReference leftInput;
     [SerializeField] bool walkingLeft = false;
-
-
-    //audio for jump and falling
-    private AudioClip jumpAudio;
-    private AudioClip landAudio;
-    private AudioSource jumpLandSource;
-
-    private bool waitingForLanding;
-
-
     void WalkLeft(InputAction.CallbackContext obj)
     {
         if (obj.started)
@@ -50,7 +40,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] bool shouldJump = false;
     void Jump(InputAction.CallbackContext obj)
     {
-        if (obj.started)
+        // If pressed jump and doesn't have a positivit velocity in the y-axis
+        if (obj.started && rb.linearVelocity.y <= 0.0f)
         {
             shouldJump = true;
         }
@@ -80,9 +71,6 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] Vector2 movementVector;
     void DecideMovementVector()
     {
-
-     
-
         movementVector = Vector2.zero;
         if (walkingLeft && walkingRight)
         {
@@ -105,6 +93,7 @@ public class PlayerMovement : MonoBehaviour
             movementVector += Vector2.up * jumpForce;
             grounded = false;
             shouldJump = false;
+<<<<<<< HEAD
 
 
             //temp lien for testing
@@ -115,6 +104,8 @@ public class PlayerMovement : MonoBehaviour
                 jumpLandSource.PlayOneShot(jumpAudio);
 
 
+=======
+>>>>>>> main
         }
     }
     [SerializeField] float zLevel = 0.0f;
@@ -209,18 +200,6 @@ public class PlayerMovement : MonoBehaviour
 
         height = capsuleCollider.height;
         center = capsuleCollider.center;
-
-
-        jumpLandSource = gameObject.AddComponent<AudioSource>();
-        jumpLandSource.playOnAwake = false;
-
-        if (SoundBank.Instance != null)
-        {
-            jumpAudio = SoundBank.Instance.GetPlayerSound("PlayerJump");
-            landAudio = SoundBank.Instance.GetPlayerSound("PlayerLand");
-        }
-
-
     }
 
     private void FixedUpdate()
@@ -287,6 +266,7 @@ public class PlayerMovement : MonoBehaviour
             if (contact.normal.y > 0.5f)
             {
                 grounded = true;
+                return;
             }
         }
     }

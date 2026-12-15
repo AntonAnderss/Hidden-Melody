@@ -6,14 +6,21 @@ public class KrakenTrigger : MonoBehaviour
 
     private void Start()
     {
-        kraken.SetActive(false);
+        if (kraken != null)
+        {
+            kraken.SetActive(false);
+        }
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") && kraken != null)
         {
             kraken.SetActive(true);
+            if (TryGetComponent<Collider>(out var col))
+            {
+                col.enabled = false;
+            }
         }
     }
 }
