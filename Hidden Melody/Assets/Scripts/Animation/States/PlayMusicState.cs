@@ -3,12 +3,15 @@ using UnityEngine;
 public class PlayMusicState : MonoBehaviour
 {
     [SerializeField] private Animator animator;
-    private int lyreID = 2;
-    [SerializeField] private float playDuration = 2f;
     [SerializeField] private GameObject lyre;
     [SerializeField] private GameObject flute;
+    [SerializeField] private GameObject lute;
     private int fluteID = 0;
-    [SerializeField] private float flutePlayDuration = 4f;
+    private int lyreID = 2;
+    private int luteID = 1;
+    private float flutePlayDuration = 4f;
+    private float lutePlayDuration = 4f;
+    private float playDuration = 2f;
 
     private float playTimer;
 
@@ -16,6 +19,7 @@ public class PlayMusicState : MonoBehaviour
     {
         lyre.SetActive(false);
         flute.SetActive(false);
+        lute.SetActive(false);
     }
 
     public void PlayMusic(int instrumentID)
@@ -32,6 +36,12 @@ public class PlayMusicState : MonoBehaviour
             flute.SetActive(true);
             animator.SetBool("IsPlayingFlute", true);
             playTimer = flutePlayDuration;
+        }
+        else if (instrumentID == luteID)
+        {
+            lute.SetActive(true);
+            animator.SetBool("IsPlayingLute", true);
+            playTimer = lutePlayDuration;
         }
     }
 
@@ -50,9 +60,11 @@ public class PlayMusicState : MonoBehaviour
     {
         lyre.SetActive(false);
         flute.SetActive(false);
+        lute.SetActive(false);
 
         animator.SetBool("IsPlayingLyre", false);
         animator.SetBool("IsPlayingFlute", false);
+        animator.SetBool("IsPlayingLute", false);
         playTimer = 0f;
     }
 }
