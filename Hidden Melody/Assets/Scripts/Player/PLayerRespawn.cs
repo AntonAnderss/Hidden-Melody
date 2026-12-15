@@ -12,7 +12,7 @@ public class PlayerRespawn : MonoBehaviour
     private Vector3 checkpoint;
 
     private Rigidbody rb;
-    [SerializeField] AudioSource audioSource;
+    AudioSource audioSource;
 
     void Start()
     {
@@ -30,7 +30,11 @@ public class PlayerRespawn : MonoBehaviour
     {
         if (other.CompareTag("Checkpoint"))
         {
-            PlayCheckpointSound();
+            if(other.TryGetComponent<AudioSource>(out AudioSource audio))
+            {
+                audioSource = other.GetComponent<AudioSource>();
+                PlayCheckpointSound();
+            }
             checkpoint = rb.position + Vector3.up * 0.2f;
         }
             
