@@ -223,3 +223,6 @@ MonoBehaviour:
     - {fileID: 8300000, guid: dfb67effb216ef641a415641e940acd6, type: 3}
   - soundName: PickUpCollectable
     sound: []
+  - soundName: ButtonPresssed
+    sound:
+    - {fileID: 8300000, guid: e25974c13de0d90409fa5399c6822471, type: 3}
