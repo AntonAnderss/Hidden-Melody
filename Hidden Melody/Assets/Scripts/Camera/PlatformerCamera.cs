@@ -33,6 +33,8 @@ public class PlatformerCamera : MonoBehaviour
     private Vector2 positionSpeed;
     private float viewHeight;
     private float viewHeightSpeed;
+    private float yaw;
+    private float yawLerpSpeed = 3f;
 
     private readonly RaycastHit[] occluderHits = new RaycastHit[32];
     private readonly HashSet<Renderer> occluding = new HashSet<Renderer>();
@@ -104,7 +106,13 @@ public class PlatformerCamera : MonoBehaviour
         Vector2 reach = HalfExtents(viewHeight) - Vector2.one * 1.5f;
         position = Clamp(position, (Vector2)targetPosition - reach, (Vector2)targetPosition + reach);
 
-        ApplyTransform(targetPosition.z);
+        CameraRotationZone rotationZone = CameraRotationZone.Find(targetPosition);
+        float targetYaw = rotationZone != null ? rotationZone.rotationAngle : 0f;
+        if (rotationZone != null)
+            yawLerpSpeed = rotationZone.lerpSpeed;
+        yaw = Mathf.Lerp(yaw, targetYaw, Time.deltaTime * yawLerpSpeed);
+
+        ApplyTransform(targetPosition);
         UpdateOccluders();
     }
 
@@ -351,7 +359,12 @@ public class PlatformerCamera : MonoBehaviour
         positionSpeed = Vector2.zero;
         viewHeightSpeed = 0f;
 
-        ApplyTransform(targetPosition.z);
+        CameraRotationZone rotationZone = CameraRotationZone.Find(targetPosition);
+        yaw = rotationZone != null ? rotationZone.rotationAngle : 0f;
+        if (rotationZone != null)
+            yawLerpSpeed = rotationZone.lerpSpeed;
+
+        ApplyTransform(targetPosition);
     }
     public void Shake(float duration = 0.15f, float strength = 3f)
     {
@@ -359,7 +372,7 @@ public class PlatformerCamera : MonoBehaviour
         shakeStrength = strength;
     }
 
-    private void ApplyTransform(float planeZ)
+    private void ApplyTransform(Vector3 targetPosition)
     {
         float distance = 
             viewHeight * 0.5f /
@@ -380,8 +393,13 @@ public class PlatformerCamera : MonoBehaviour
             }
         }
 
-        transform.SetPositionAndRotation(new Vector3(position.x, position.y, planeZ - distance),
-            Quaternion.Euler(0f, 0f, zRotation));
+        Quaternion yawRotation = Quaternion.Euler(0f, yaw, 0f);
+        Vector3 pivot = new Vector3(targetPosition.x, position.y, targetPosition.z);
+        Vector3 offset = new Vector3(position.x - targetPosition.x, 0f, -distance);
+
+        transform.SetPositionAndRotation(
+            pivot + yawRotation * offset,
+            Quaternion.Euler(0f, yaw, zRotation));
     }
 
     private Vector2 HalfExtents(float height)
