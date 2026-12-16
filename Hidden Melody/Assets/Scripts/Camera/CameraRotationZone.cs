@@ -29,4 +29,9 @@ public class CameraRotationZone : MonoBehaviour
     {
         zones.Remove(this);
     }
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.blue;
+        Gizmos.DrawWireCube(transform.position, size);
+    }
 }

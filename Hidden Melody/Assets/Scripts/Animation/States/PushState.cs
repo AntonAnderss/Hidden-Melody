@@ -2,15 +2,25 @@ using UnityEngine;
 
 public class PushState : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private Animator animator;
+
+    private void OnTriggerEnter(Collider other)
     {
-        
+        Debug.Log("Trigger hit: " + other.gameObject.name);
+
+        if (other.CompareTag("Pushable"))
+        {
+            Debug.Log("Pushable object detected");
+
+            animator.SetBool("IsPushing", true);
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnTriggerExit(Collider other)
     {
-        
+        if (other.CompareTag("Pushable"))
+        {
+            animator.SetBool("IsPushing", false);
+        }
     }
 }
