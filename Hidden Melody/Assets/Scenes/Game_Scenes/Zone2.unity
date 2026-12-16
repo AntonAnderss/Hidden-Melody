@@ -142346,11 +142346,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3210458704769859125, guid: 3a76cd0189443ce4cb4ca4785415c956, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 417.5
+      value: -58.5
       objectReference: {fileID: 0}
     - target: {fileID: 3210458704769859125, guid: 3a76cd0189443ce4cb4ca4785415c956, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 29.599998
+      value: 1.6000061
       objectReference: {fileID: 0}
     - target: {fileID: 3210458704769859125, guid: 3a76cd0189443ce4cb4ca4785415c956, type: 3}
       propertyPath: m_LocalPosition.z
@@ -153579,13 +153579,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1623453995}
     - target: {fileID: 6728844902134129535, guid: ebdeba89657a52348abe27c00f3401ea, type: 3}
+      propertyPath: abilityUnlockUI
+      value: 
+      objectReference: {fileID: 1792757990}
+    - target: {fileID: 6728844902134129535, guid: ebdeba89657a52348abe27c00f3401ea, type: 3}
       propertyPath: backgroundImage
       value: 
       objectReference: {fileID: 1816082440}
     - target: {fileID: 6728844902134129535, guid: ebdeba89657a52348abe27c00f3401ea, type: 3}
       propertyPath: platformerCamera
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1723378212}
     - target: {fileID: 6728844902134129535, guid: ebdeba89657a52348abe27c00f3401ea, type: 3}
       propertyPath: abilityControllers
       value: 
@@ -156275,6 +156279,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 013459274a9887f4f9eb408b260a8ef8, type: 3}
+--- !u!114 &1792757990 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2197064787179809494, guid: d9e6c45a2a1508e4187f2e534dabafa0, type: 3}
+  m_PrefabInstance: {fileID: 977292654}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b95c8aca128bef84f873cae0fc54e11c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AbilityUnlockUI
 --- !u!1001 &1793415192
 PrefabInstance:
   m_ObjectHideFlags: 0
