@@ -45,7 +45,7 @@ public class Instrument : ScriptableObject
                     if (ability.Unlocked)
                     {
                         ability.Perform();
-                        audioSource = GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<AudioSource>();
+                        audioSource = GameObject.Find("InstrumentSound").GetComponent<AudioSource>();
                         PlaySound();
                     }
                         
@@ -57,7 +57,6 @@ public class Instrument : ScriptableObject
     }
     public void PlaySound()
     {
-        Debug.Log("Try play instrument Sound");
         if (SoundBank.Instance == null)
             return;
 
