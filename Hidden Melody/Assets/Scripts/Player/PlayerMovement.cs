@@ -251,6 +251,7 @@ public class PlayerMovement : MonoBehaviour
         if (other.gameObject.tag == "Player")
             return;
 
+
         grounded = true;
     }
 
@@ -266,6 +267,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (other.gameObject.tag == "Player")
             return;
+
 
         grounded = false;
     }

@@ -6,8 +6,6 @@ public class PushState : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Trigger hit: " + other.gameObject.name);
-
         if (other.CompareTag("Pushable"))
         {
             Debug.Log("Pushable object detected");

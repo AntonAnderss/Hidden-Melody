@@ -305,6 +305,7 @@ GameObject:
   - component: {fileID: 4097815432722541041}
   - component: {fileID: 7276913724076990136}
   - component: {fileID: 2234840202330351004}
+  - component: {fileID: 2120816665260980158}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -330,6 +331,7 @@ Transform:
   - {fileID: 5174076050058580082}
   - {fileID: 6307697324288339660}
   - {fileID: 5827450499748450947}
+  - {fileID: 4602615776433684214}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8753106769240629412
@@ -480,9 +482,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 2
+  m_Height: 1.9694006
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 0.015299678, z: 0}
 --- !u!114 &5581677198555285027
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -519,7 +521,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56fadacc26722a949b18e060926733c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerRespawn
-  deathHeight: 1.65
+  deathHeight: -700
 --- !u!54 &7276913724076990136
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -560,9 +562,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayMusicState
   animator: {fileID: 3257856013220313437}
-  lyre: {fileID: 4466517222750753513}
-  flute: {fileID: 2098173019087566262}
-  lute: {fileID: 4102650073437077203}
+--- !u!65 &2120816665260980158
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4324143792862637006}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 0.12024355, z: 0.91240096}
+  m_Center: {x: 0, y: -1.0479195, z: 0.00076663494}
 --- !u!1 &4954475978563980641
 GameObject:
   m_ObjectHideFlags: 0
@@ -629,6 +649,73 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 623a7bbd497c8cc4794dac96faf0e15a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LightBurnZone
+--- !u!1 &5182299994303125141
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4602615776433684214}
+  - component: {fileID: 3014652291770064664}
+  - component: {fileID: 4462773347786127986}
+  m_Layer: 0
+  m_Name: PushTrigger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4602615776433684214
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5182299994303125141}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.533, y: 0.174, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3210458704769859125}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &3014652291770064664
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5182299994303125141}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.1, y: 0.38, z: 0.31}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4462773347786127986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5182299994303125141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a9656becac1d65458e6a431598cf494, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PushState
+  animator: {fileID: 3257856013220313437}
 --- !u!1 &6992300966890818312
 GameObject:
   m_ObjectHideFlags: 0
@@ -1194,6 +1281,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: flute
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 96daf937fdc9d9343bb95ff1e84d8c8c, type: 3}
+      propertyPath: m_TagString
+      value: Instrument
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1202,11 +1293,6 @@ PrefabInstance:
 --- !u!4 &1609444857396702988 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 96daf937fdc9d9343bb95ff1e84d8c8c, type: 3}
-  m_PrefabInstance: {fileID: 1287850201830705383}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &2098173019087566262 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 96daf937fdc9d9343bb95ff1e84d8c8c, type: 3}
   m_PrefabInstance: {fileID: 1287850201830705383}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3548036535309053880
@@ -1273,6 +1359,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: lyre
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 48ae578069560a84289c88ffaa2b1c5d, type: 3}
+      propertyPath: m_TagString
+      value: Instrument
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1281,11 +1371,6 @@ PrefabInstance:
 --- !u!4 &3942779510776744019 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 48ae578069560a84289c88ffaa2b1c5d, type: 3}
-  m_PrefabInstance: {fileID: 3548036535309053880}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &4466517222750753513 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 48ae578069560a84289c88ffaa2b1c5d, type: 3}
   m_PrefabInstance: {fileID: 3548036535309053880}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3760192674540241794
@@ -1352,6 +1437,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: lute
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a4eec614dbcf4974ea56594ce30348ba, type: 3}
+      propertyPath: m_TagString
+      value: Instrument
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1360,11 +1449,6 @@ PrefabInstance:
 --- !u!4 &3721198344962450537 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a4eec614dbcf4974ea56594ce30348ba, type: 3}
-  m_PrefabInstance: {fileID: 3760192674540241794}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &4102650073437077203 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: a4eec614dbcf4974ea56594ce30348ba, type: 3}
   m_PrefabInstance: {fileID: 3760192674540241794}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8980287068650945627
