@@ -204,9 +204,9 @@ MonoBehaviour:
     sound:
     - {fileID: 8300000, guid: ab2e95537b1a8ec488ad577a10fbcf3c, type: 3}
   menuSounds:
-  - soundName: PaperMovement
+  - soundName: Paper
     sound:
-    - {fileID: 0}
+    - {fileID: 8300000, guid: f659385ed0e17e449acd0f14d8de2525, type: 3}
   hudSounds:
   - soundName: SwitchFlute
     sound: []
@@ -215,7 +215,8 @@ MonoBehaviour:
   - soundName: SwitchLyre
     sound: []
   - soundName: OpenBook
-    sound: []
+    sound:
+    - {fileID: 8300000, guid: f659385ed0e17e449acd0f14d8de2525, type: 3}
   otherSounds:
   - soundName: Checkpoint
     sound:
