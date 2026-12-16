@@ -142426,7 +142426,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 0f8d0374d6d6e1d41adbca100656dc7d, type: 2}
     - target: {fileID: 5845407055894255746, guid: 3a76cd0189443ce4cb4ca4785415c956, type: 3}
       propertyPath: leapStrength
-      value: 3
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 5880558543300346909, guid: 3a76cd0189443ce4cb4ca4785415c956, type: 3}
       propertyPath: m_Size.x
