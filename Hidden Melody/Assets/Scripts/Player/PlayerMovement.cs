@@ -93,19 +93,6 @@ public class PlayerMovement : MonoBehaviour
             movementVector += Vector2.up * jumpForce;
             grounded = false;
             shouldJump = false;
-//<<<<<<< HEAD
-
-
-//            //temp lien for testing
-//            // Debug.Log($"Jump on {name} | Bank={SoundBank.Instance} | Jump={jumpAudio} | Land={landAudio}", this);
-
-//            //plays jump auduio 
-//            if (jumpAudio != null)
-//                jumpLandSource.PlayOneShot(jumpAudio);
-
-
-//=======
-//>>>>>>> main
         }
     }
     [SerializeField] float zLevel = 0.0f;
