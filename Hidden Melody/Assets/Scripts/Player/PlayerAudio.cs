@@ -1,5 +1,6 @@
 using UnityEngine;
 
+
 public class PlayerAudio : MonoBehaviour
 {
 
@@ -14,6 +15,18 @@ public class PlayerAudio : MonoBehaviour
     private Rigidbody playerBody;
     private AudioSource footsteps;
     private AudioClip walkClip, runClip;
+
+
+    //jump and land 
+    private AudioSource jumpLandSource;
+    private AudioClip jumpClip, landClip;
+    private bool wasGrounded;
+    private bool waitingForLanding;
+
+
+ 
+
+
     void Start()
     {
         playermovement = GetComponent<PlayerMovement>();
@@ -31,11 +44,25 @@ public class PlayerAudio : MonoBehaviour
         footsteps = gameObject.AddComponent<AudioSource>();
         footsteps.playOnAwake = false;
         footsteps.loop = true;
+
+
+        jumpClip = SoundBank.Instance.GetPlayerSound("PlayerJump");
+        landClip = SoundBank.Instance.GetPlayerSound("PlayerLand");
+
+        jumpLandSource = gameObject.AddComponent<AudioSource>();
+        jumpLandSource.playOnAwake = false;
+
+        wasGrounded = playermovement.IsGrounded;
+
+
+
     }
 
     void Update()
     {
 
+
+        //logic for walk adn run 
         bool isMoving = playermovement.IsWalking
             && playermovement.IsGrounded
             && Mathf.Abs(playerBody.linearVelocity.x) > 0.1f;
@@ -55,6 +82,35 @@ public class PlayerAudio : MonoBehaviour
         else if (!isMoving && footsteps.isPlaying)
             footsteps.Stop();
 
+
+        // logic for jump and land
+        bool grounded = playermovement.IsGrounded;
+
+        // Jump
+        if (wasGrounded && !grounded && playerBody.linearVelocity.y > 0.1f)
+        {
+            if (jumpClip != null)
+                jumpLandSource.PlayOneShot(jumpClip);
+
+            waitingForLanding = true;
+        }
+
+       
+
+
+
+        // Landing
+        if (waitingForLanding && grounded && !wasGrounded)
+        {
+            if (landClip != null)
+                jumpLandSource.PlayOneShot(landClip);
+
+
+
+            waitingForLanding = false;
+        }
+
+        wasGrounded = grounded;
 
     }
 }
