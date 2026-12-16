@@ -16,6 +16,7 @@ TagManager:
   - Trap
   - KillableEnemy
   - Pushable
+  - Instrument
   layers:
   - Default
   - TransparentFX

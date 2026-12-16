@@ -3,9 +3,9 @@ using UnityEngine;
 public class PlayMusicState : MonoBehaviour
 {
     [SerializeField] private Animator animator;
-    [SerializeField] private GameObject lyre;
-    [SerializeField] private GameObject flute;
-    [SerializeField] private GameObject lute;
+    private GameObject lyre;
+    private GameObject flute;
+    private GameObject lute;
     private int fluteID = 0;
     private int lyreID = 2;
     private int luteID = 1;
@@ -14,6 +14,23 @@ public class PlayMusicState : MonoBehaviour
     private float playDuration = 2f;
 
     private float playTimer;
+    private void Awake()
+    {
+        foreach (Transform child in animator.GetComponentsInChildren<Transform>(true))
+        {
+            if (child.CompareTag("Instrument"))
+            {
+                if (child.name == "lyre")
+                    lyre = child.gameObject;
+
+                else if (child.name == "flute")
+                    flute = child.gameObject;
+
+                else if (child.name == "lute")
+                    lute = child.gameObject;
+            }
+        }
+    }
 
     private void Start()
     {
@@ -24,6 +41,8 @@ public class PlayMusicState : MonoBehaviour
 
     public void PlayMusic(int instrumentID)
     {
+        StopPlaying();
+
         if (instrumentID == lyreID)
         {
             lyre.SetActive(true);
@@ -33,6 +52,7 @@ public class PlayMusicState : MonoBehaviour
         }
         else if (instrumentID == fluteID)
         {
+            
             flute.SetActive(true);
             animator.SetBool("IsPlayingFlute", true);
             playTimer = flutePlayDuration;
@@ -44,7 +64,6 @@ public class PlayMusicState : MonoBehaviour
             playTimer = lutePlayDuration;
         }
     }
-
     private void Update()
     {
         if (playTimer <= 0f)
