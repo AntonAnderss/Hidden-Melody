@@ -158,24 +158,17 @@ MonoBehaviour:
     sound:
     - {fileID: 8300000, guid: 80d4265898c9f424b814197a28703b9c, type: 3}
   musicalNotes:
-  - soundName: FluteJ
-    sound: []
-  - soundName: FluteK
-    sound: []
-  - soundName: FluteL
-    sound: []
-  - soundName: LuteJ
-    sound: []
-  - soundName: LuteK
-    sound: []
-  - soundName: LuteL
-    sound: []
-  - soundName: LyreJ
-    sound: []
-  - soundName: LyreK
-    sound: []
-  - soundName: LyreL
-    sound: []
+  - soundName: Flute
+    sound:
+    - {fileID: 8300000, guid: 012a21565ed4f1042be6aa0e1a121ff2, type: 3}
+    - {fileID: 8300000, guid: ddea61ac536dc9b40a9bda63bcd63d56, type: 3}
+  - soundName: Lute
+    sound:
+    - {fileID: 8300000, guid: 32a3092445d93a04cbd85e4979c045d7, type: 3}
+    - {fileID: 8300000, guid: bb22b59f7aaa8904c8416a859aa881a1, type: 3}
+  - soundName: Lyre
+    sound:
+    - {fileID: 8300000, guid: 1ccb32ec500e6bb4d9ca1eab3d6cdb75, type: 3}
   enemySounds:
   - soundName: BadNoteHit
     sound:

@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: NoteSwap
   m_EditorClassIdentifier: Assembly-CSharp::NoteSwap
   Name: Note Swap
-  Unlocked: 1
+  Unlocked: 0
   Description: Swaps position with Note
+  instrumentSound: Lyre
+  audioSource: {fileID: 0}
   Combination: 020000000100000003000000i
   abilityPreview: {fileID: 32900000, guid: 00da133bbee8a1242858d76a404e5e4e, type: 3}
