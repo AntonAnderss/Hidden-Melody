@@ -32,7 +32,7 @@ public class PlatfromButtonMoveX : MonoBehaviour
 
         if (SoundBank.Instance != null)
         {
-            AudioClip clip = SoundBank.Instance.GetOtherSound("ButtonPress");
+            AudioClip clip = SoundBank.Instance.GetOtherSound("ButtonPresssed");
             if (clip != null)
                 GetComponent<AudioSource>().PlayOneShot(clip);
         }
