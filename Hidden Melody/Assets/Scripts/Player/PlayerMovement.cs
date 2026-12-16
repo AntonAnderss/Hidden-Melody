@@ -246,20 +246,27 @@ public class PlayerMovement : MonoBehaviour
     }
 
     /* Ground check */
-    void OnCollisionStay(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
-        foreach (ContactPoint contact in collision.contacts)
-        {
-            if (contact.normal.y > 0.5f)
-            {
-                grounded = true;
-                return;
-            }
-        }
+        if (other.gameObject.tag == "Player")
+            return;
+
+        grounded = true;
     }
 
-    void OnCollisionExit(Collision collision)
+    private void OnTriggerStay(Collider other)
     {
+        if (other.gameObject.tag == "Player")
+            return;
+
+        grounded = true;
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.tag == "Player")
+            return;
+
         grounded = false;
     }
 }
