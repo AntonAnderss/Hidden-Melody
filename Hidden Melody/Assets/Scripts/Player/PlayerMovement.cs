@@ -248,7 +248,7 @@ public class PlayerMovement : MonoBehaviour
     /* Ground check */
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.tag == "Player")
+        if (other.gameObject.tag == "Player" || other.isTrigger)
             return;
 
         grounded = true;
@@ -256,7 +256,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
-        if (other.gameObject.tag == "Player")
+        if (other.gameObject.tag == "Player" || other.isTrigger)
             return;
 
         grounded = true;
@@ -264,7 +264,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.gameObject.tag == "Player")
+        if (other.gameObject.tag == "Player" || other.isTrigger)
             return;
 
         grounded = false;
