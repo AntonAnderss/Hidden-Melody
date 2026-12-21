@@ -15,8 +15,8 @@ public class ZoneEuridicesGhost : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            PlaySummonSound();
             audioSource = GetComponent<AudioSource>();
+            PlaySummonSound();
             //Debug.Log("Player hath crossed the threshold into the aura");
             direction = (int)GameObject.FindGameObjectWithTag("Player").transform.right.x;
             if (euridiceSpawned == null)
@@ -34,9 +34,8 @@ public class ZoneEuridicesGhost : MonoBehaviour
                 euridiceScript.StopCoroutine(euridiceScript.Sink());
                 euridiceScript.StartCoroutine(euridiceScript.RiseFromBelow());
             }
-
+            euridiceScript.IsAttacking = true;
         }
-        euridiceScript.IsAttacking = true;
     }
     private void OnTriggerExit(Collider other)
     {
@@ -56,7 +55,7 @@ public class ZoneEuridicesGhost : MonoBehaviour
         if (SoundBank.Instance == null)
             return;
 
-        AudioClip sound = SoundBank.Instance.GetEnemySound("CirceMusic");
+        AudioClip sound = SoundBank.Instance.GetEnemySound("CirceSummon");
         if (sound == null)
         {
             Debug.Log("No Sound");

@@ -9,6 +9,7 @@ public class EuridicePuzzleZone : MonoBehaviour
     EuridicesGhostPuzzle euridiceScript;
     private int direction;
     private AudioSource audioSource;
+    private bool soundLoop = false;
 
 
     private void OnTriggerEnter(Collider other)
@@ -16,9 +17,10 @@ public class EuridicePuzzleZone : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
         if (other.gameObject.CompareTag("Player"))
         {
+            soundLoop = true;
             StartCoroutine(PlaySoundLoop());
             direction = (int)GameObject.FindGameObjectWithTag("Player").transform.right.x;
-            Debug.Log(" player Direction " + direction);
+            //Debug.Log(" player Direction " + direction);
             if (euridiceSpawned == null)
             {
                 Vector3 spawnPos = new Vector3(GameObject.FindGameObjectWithTag("Player").transform.position.x - (2 * direction), transform.position.y - 2, 0);
@@ -39,20 +41,22 @@ public class EuridicePuzzleZone : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
+            soundLoop = false;
+
             if (euridiceSpawned != null)
             {
                 euridiceScript.StopCoroutine(euridiceScript.RiseFromBelow());
                 euridiceScript.StartCoroutine(euridiceScript.Sink());
                 
             }
-            StopCoroutine(PlaySoundLoop());
         }
     }
     public IEnumerator PlaySoundLoop()
     {
         Debug.Log("EuridiceSound");
-        while (true)
+        while (soundLoop)
         {
+            Debug.Log("EuridiceSound playing");
             PlaySpawnSound("EuridiceSong");
             yield return new WaitForSeconds(7);
         }

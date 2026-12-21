@@ -49,11 +49,6 @@ public class GateSequence : MonoBehaviour
                 lights[i].SetActive(false);
             }
 
-            for (int i = 0; i < lights.Count(); i++)
-            {
-                lights[i].SetActive(false);
-            } 
-
             lightsOrder = 0;
             Debug.Log("Wrong order! Start again from button 1.");
             return;

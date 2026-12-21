@@ -307,6 +307,18 @@ PrefabInstance:
       value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 8384085538113936394, guid: 980825277dcfa604e9ef198c5aca3e41, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.82
+      objectReference: {fileID: 0}
+    - target: {fileID: 8384085538113936394, guid: 980825277dcfa604e9ef198c5aca3e41, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.82
+      objectReference: {fileID: 0}
+    - target: {fileID: 8384085538113936394, guid: 980825277dcfa604e9ef198c5aca3e41, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.82
+      objectReference: {fileID: 0}
+    - target: {fileID: 8384085538113936394, guid: 980825277dcfa604e9ef198c5aca3e41, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -340,7 +352,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8384085538113936394, guid: 980825277dcfa604e9ef198c5aca3e41, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.43
+      value: 0.06
       objectReference: {fileID: 0}
     - target: {fileID: 8384085538113936394, guid: 980825277dcfa604e9ef198c5aca3e41, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
