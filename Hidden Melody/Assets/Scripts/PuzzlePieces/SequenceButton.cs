@@ -19,6 +19,8 @@ public class SequenceButton : MonoBehaviour
             return;
 
         pressedThisLanding = true;
+        PuzzleButtonAudio.PlayPress();
+
         gate.PressButton(buttonNumber);
     }
 

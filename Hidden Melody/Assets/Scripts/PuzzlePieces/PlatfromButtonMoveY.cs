@@ -33,14 +33,7 @@ public class PlatfromButtonMoveY : MonoBehaviour
         {
             isPressed = true;
 
-            // Pressbutotn sound 
-            if (SoundBank.Instance != null)
-            {
-                AudioClip clip = SoundBank.Instance.GetOtherSound("ButtonPresssed");
-
-                if (clip != null)
-                    GetComponent<AudioSource>().PlayOneShot(clip);
-            }
+            PuzzleButtonAudio.PlayPress();
         }
     }
     void FixedUpdate()

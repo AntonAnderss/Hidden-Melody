@@ -50,11 +50,9 @@ public class GateSequence : MonoBehaviour
             }
 
             lightsOrder = 0;
-            Debug.Log("Wrong order! Start again from button 1.");
             return;
         }
 
-        Debug.Log("Correct button: " + number);
         nextButton++;
         lights[lightsOrder].SetActive(true);
         lightsOrder++;

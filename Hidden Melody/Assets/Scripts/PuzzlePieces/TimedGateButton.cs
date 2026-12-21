@@ -44,6 +44,7 @@ public class TimedGateButton : MonoBehaviour
             interact.action.WasPressedThisFrame())
         {
             StartCoroutine(OpenGate());
+            PuzzleButtonAudio.PlayPress();
         }
     }
 

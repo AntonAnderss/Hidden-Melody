@@ -21,21 +21,12 @@ public class PlatfromButtonMoveX : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {
 
+        bool wasPressed = isPressed;
         if (other.CompareTag("Player") || other.CompareTag("Note"))
             isPressed = true;
 
-
-        if (isPressed || !other.CompareTag("Player"))
-            return;
-
-        isPressed = true;
-
-        if (SoundBank.Instance != null)
-        {
-            AudioClip clip = SoundBank.Instance.GetOtherSound("ButtonPresssed");
-            if (clip != null)
-                GetComponent<AudioSource>().PlayOneShot(clip);
-        }
+        if (!wasPressed && isPressed)
+            PuzzleButtonAudio.PlayPress();
 
     }
 
