@@ -9,7 +9,7 @@ public class DialogueNPC : MonoBehaviour
     public void StartDialogue()
     {
         DialogueSystem dialogueSystem = FindAnyObjectByType<DialogueSystem>();
-        dialogueSystem.StartDialogue(data);
+        dialogueSystem.StartDialogue(this, data);
         Debug.Log("Starting Dialogue");
     }
 

@@ -12,18 +12,20 @@ public class DialogueSystem : MonoBehaviour
     [SerializeField] InputActionReference talk;
 
     [Header("NPC Variable")]
+    [SerializeField] DialogueNPC currentNPC;
     [SerializeField] DialogueData currentData;
 
     private void OnEnable() { talk.action.started += AdvanceDialogue; }
     private void OnDisable() { talk.action.started -= AdvanceDialogue; }
 
-    public void StartDialogue(DialogueData data)
+    public void StartDialogue(DialogueNPC npc, DialogueData data)
     {
         // If dialogue box isn't valid, the dialogue shouldn't start
         if (!ValidateBox() || !ValidateText())
             return;
 
         //Prepares for starting dialogue
+        currentNPC = npc;
         currentData = data;
         currentData.Reset();
         dialogueBox.SetActive(true);
