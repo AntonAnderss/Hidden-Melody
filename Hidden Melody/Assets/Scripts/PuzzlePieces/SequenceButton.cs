@@ -12,26 +12,16 @@ public class SequenceButton : MonoBehaviour
         CheckLanding(collision);
     }
 
-    void OnCollisionStay(Collision collision)
-    {
-        CheckLanding(collision);
-    }
-
     void CheckLanding(Collision collision)
     {
         if (pressedThisLanding || gate == null ||
             !collision.gameObject.CompareTag("Player"))
             return;
 
-        foreach (ContactPoint contact in collision.contacts)
-        {
-            if (contact.normal.y < -0.5f)
-            {
-                pressedThisLanding = true;
-                gate.PressButton(buttonNumber);
-                return;
-            }
-        }
+        pressedThisLanding = true;
+        PuzzleButtonAudio.PlayPress();
+
+        gate.PressButton(buttonNumber);
     }
 
     void OnCollisionExit(Collision collision)

@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Audio;
 
 [CreateAssetMenu(fileName = "Instrument", menuName = "Music Objects/Instrument", order = 0)]
 public class Instrument : ScriptableObject
@@ -19,6 +20,9 @@ public class Instrument : ScriptableObject
 
     [Header("Abilities")]
     public List<Ability> abilities;
+
+    [Header("Sound")]
+    public AudioSource audioSource;
 
     public bool TryPlayCombination(Note n)
     {
@@ -39,12 +43,30 @@ public class Instrument : ScriptableObject
             foreach (Ability ability in abilities)
                 if (ability.Combination.SequenceEqual(Combination))
                     if (ability.Unlocked)
+                    {
                         ability.Perform();
+                        audioSource = GameObject.Find("InstrumentSound").GetComponent<AudioSource>();
+                        PlaySound();
+                    }
+                        
 
             return true;
         }
 
         return false;
+    }
+    public void PlaySound()
+    {
+        if (SoundBank.Instance == null)
+            return;
+
+        AudioClip sound = SoundBank.Instance.GetNoteSound(instrumentName);
+        if (sound == null)
+        {
+            Debug.Log("No Sound");
+            return;
+        }
+        audioSource.PlayOneShot(sound);
     }
     /* Helper */
     public void ClearCombination() { Combination = new Note[CombinationLength]; CombinationIndex = 0; }

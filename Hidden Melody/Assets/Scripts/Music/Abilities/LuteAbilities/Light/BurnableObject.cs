@@ -28,7 +28,7 @@ public class BurnableObject : MonoBehaviour
             Destroy(fireEffect, 3f);
         }
 
-        Debug.Log(gameObject.name + " started burning");
+        //Debug.Log(gameObject.name + " started burning");
 
         StartCoroutine(Burn());
     }

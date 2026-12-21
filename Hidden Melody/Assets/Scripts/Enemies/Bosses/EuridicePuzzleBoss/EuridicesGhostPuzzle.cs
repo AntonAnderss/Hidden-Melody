@@ -16,6 +16,9 @@ public class EuridicesGhostPuzzle : MonoBehaviour
     private float playerYPos;
     private Vector3 startPos;
     private bool isAttacking = false;
+    private bool soundLooping = false;
+    private AudioSource audioSource;
+
 
     public int Direction
     {
@@ -23,6 +26,7 @@ public class EuridicesGhostPuzzle : MonoBehaviour
     }
     void Awake()
     {
+        audioSource = GetComponent<AudioSource>();
         player = GameObject.FindGameObjectWithTag("Player");
         healtSystem = player.GetComponent<HealthSystem>();
         startPos = transform.position;
@@ -41,20 +45,29 @@ public class EuridicesGhostPuzzle : MonoBehaviour
         if (player.transform.right.x != direction)
         {
             healtSystem.LooseHealth(damage * Time.deltaTime);
+            if(!soundLooping)
+            {
+                soundLooping = true;
+                PlayScreamLoop();
+            }
+        }
+        else
+        {
+            soundLooping = false;
+            PlayScreamLoop();
         }
     }
 
     public IEnumerator RiseFromBelow()
     {
         playerYPos = player.transform.position.y;
-        Debug.Log("Player y" +  playerYPos);
         while (transform.position.y < playerYPos + 0.5f)
         {
-            transform.position += new Vector3(0, 2f * Time.deltaTime, 0);
+            float newYPos = transform.position.y + (2f * Time.deltaTime);
+            transform.position = new Vector3(player.transform.position.x - 2, newYPos, 0);
             yield return null;
         }
         isAttacking = true;
-        //Scary scream
     }
     public void SetDirection()
     {
@@ -71,11 +84,34 @@ public class EuridicesGhostPuzzle : MonoBehaviour
     {
         isAttacking = false;
         float currentYPos = transform.position.y;
+        
         while (transform.position.y > -4 + currentYPos)
         {
             transform.position += new Vector3(0, -4f * Time.deltaTime, 0);
             yield return null;
         }
         Destroy(gameObject);
+    }
+    public void PlayScreamLoop()
+    {
+        if (SoundBank.Instance == null)
+            return;
+
+        if (soundLooping)
+        {
+            AudioClip sound = SoundBank.Instance.GetEnemySound("EuridiceScream");
+            if (sound == null)
+            {
+                Debug.Log("No Sound");
+                return;
+            }
+            audioSource.clip = sound;
+            audioSource.Play();
+            audioSource.loop = true;
+        }
+        else
+        {
+            audioSource.loop = false;
+        }
     }
 }

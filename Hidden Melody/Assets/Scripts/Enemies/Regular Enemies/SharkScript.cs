@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Audio;
 
 /*Author: Clara Lönnkrans
 */
@@ -13,12 +14,14 @@ public class SharkScript : MonoBehaviour
     private Vector3 startPos;
     [SerializeField] float jumpHeight = 4;
     private bool isJumping = false;
+    private AudioSource audioSource;
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
         healthSystem = player.GetComponent<HealthSystem>();
         playerMovement = player.GetComponent<PlayerMovement>();
         startPos = transform.position;
+        audioSource = GetComponent<AudioSource>();
     }
     private void OnTriggerStay(Collider other)
     {
@@ -36,6 +39,7 @@ public class SharkScript : MonoBehaviour
     {
         if(collision.gameObject.CompareTag("Player"))
         {
+            PlayBiteSound();
             healthSystem.LooseHealth(damage);
         }
     }
@@ -68,5 +72,18 @@ public class SharkScript : MonoBehaviour
             yield return null;
         }
         isJumping = false;
+    }
+    private void PlayBiteSound()
+    {
+        if (SoundBank.Instance == null)
+            return;
+
+        AudioClip sound = SoundBank.Instance.GetEnemySound("Bite");
+        if (sound == null)
+        {
+            Debug.Log("No Sound");
+            return;
+        }
+        audioSource.PlayOneShot(sound);
     }
 }

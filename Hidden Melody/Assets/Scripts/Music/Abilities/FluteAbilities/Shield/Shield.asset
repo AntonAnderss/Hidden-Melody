@@ -15,5 +15,7 @@ MonoBehaviour:
   Name: Shield
   Unlocked: 1
   Description: Creates a shield infront of the player that last a short while.
+  instrumentSound: Flute
+  audioSource: {fileID: 0}
   Combination: 020000000100000003000000i
   abilityPreview: {fileID: 32900000, guid: e9106d8e6a11bb9439406d5807c6cc5a, type: 3}

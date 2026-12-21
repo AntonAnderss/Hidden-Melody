@@ -158,36 +158,51 @@ MonoBehaviour:
     sound:
     - {fileID: 8300000, guid: 80d4265898c9f424b814197a28703b9c, type: 3}
   musicalNotes:
-  - soundName: FluteJ
-    sound: []
-  - soundName: FluteK
-    sound: []
-  - soundName: FluteL
-    sound: []
-  - soundName: LuteJ
-    sound: []
-  - soundName: LuteK
-    sound: []
-  - soundName: LuteL
-    sound: []
-  - soundName: LyreJ
-    sound: []
-  - soundName: LyreK
-    sound: []
-  - soundName: LyreL
-    sound: []
+  - soundName: Flute
+    sound:
+    - {fileID: 8300000, guid: 012a21565ed4f1042be6aa0e1a121ff2, type: 3}
+    - {fileID: 8300000, guid: ddea61ac536dc9b40a9bda63bcd63d56, type: 3}
+  - soundName: Lute
+    sound:
+    - {fileID: 8300000, guid: 32a3092445d93a04cbd85e4979c045d7, type: 3}
+    - {fileID: 8300000, guid: bb22b59f7aaa8904c8416a859aa881a1, type: 3}
+  - soundName: Lyre
+    sound:
+    - {fileID: 8300000, guid: 1ccb32ec500e6bb4d9ca1eab3d6cdb75, type: 3}
   enemySounds:
   - soundName: BadNoteHit
     sound:
     - {fileID: 8300000, guid: 0abd35744d439b240b201759643c5667, type: 3}
-  - soundName: SirenSong
-    sound: []
+  - soundName: ChoireSong
+    sound:
+    - {fileID: 8300000, guid: d68f760399f59354aa01fa8535117c31, type: 3}
   - soundName: PigSqueel
     sound:
     - {fileID: 8300000, guid: a5f9bdd51eaee1e419230fcd9acf1b0a, type: 3}
   - soundName: AnimalRunning
     sound:
     - {fileID: 8300000, guid: 57f04b52231220b4683e40a1f8e0b488, type: 3}
+  - soundName: EuridiceSong
+    sound:
+    - {fileID: 8300000, guid: 9c9c01e7caa1394479af8e7d763ba323, type: 3}
+  - soundName: EuridiceScream
+    sound:
+    - {fileID: 8300000, guid: dd729a782241deb40986c994680a1b59, type: 3}
+  - soundName: 3VoiceChoireSong
+    sound:
+    - {fileID: 8300000, guid: 1de62fdc036803944bdc1c33ec71ea2f, type: 3}
+  - soundName: Bite
+    sound:
+    - {fileID: 8300000, guid: 9fde216773613d84f95ce4cf0affd273, type: 3}
+  - soundName: CirceMusic
+    sound:
+    - {fileID: 8300000, guid: 1efc7ba0413ed7b418a3fe2a366b4b27, type: 3}
+  - soundName: CirceSummon
+    sound:
+    - {fileID: 8300000, guid: b260003dee6d5c44ca6b2089fe116aeb, type: 3}
+  - soundName: SirenScream
+    sound:
+    - {fileID: 8300000, guid: ab2e95537b1a8ec488ad577a10fbcf3c, type: 3}
   menuSounds:
   - soundName: PaperMovement
     sound:
@@ -202,7 +217,11 @@ MonoBehaviour:
   - soundName: OpenBook
     sound: []
   otherSounds:
-  - soundName: UnlockedCheckpoint
-    sound: []
+  - soundName: Checkpoint
+    sound:
+    - {fileID: 8300000, guid: dfb67effb216ef641a415641e940acd6, type: 3}
   - soundName: PickUpCollectable
     sound: []
+  - soundName: ButtonPresssed
+    sound:
+    - {fileID: 8300000, guid: e25974c13de0d90409fa5399c6822471, type: 3}

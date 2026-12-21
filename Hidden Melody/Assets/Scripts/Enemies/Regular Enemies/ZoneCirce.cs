@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Audio;
 using Random = UnityEngine.Random;
 public class ZoneEuridicesGhost : MonoBehaviour
 {
@@ -8,11 +9,14 @@ public class ZoneEuridicesGhost : MonoBehaviour
     private GameObject euridiceSpawned;
     EuridicesGhost euridiceScript;
     private int direction;
+    private AudioSource audioSource;
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Player"))
         {
+            PlaySummonSound();
+            audioSource = GetComponent<AudioSource>();
             //Debug.Log("Player hath crossed the threshold into the aura");
             direction = (int)GameObject.FindGameObjectWithTag("Player").transform.right.x;
             if (euridiceSpawned == null)
@@ -46,6 +50,19 @@ public class ZoneEuridicesGhost : MonoBehaviour
                 euridiceScript.StartCoroutine(euridiceScript.Sink());
             }
         }
+    }
+    private void PlaySummonSound()
+    {
+        if (SoundBank.Instance == null)
+            return;
+
+        AudioClip sound = SoundBank.Instance.GetEnemySound("CirceMusic");
+        if (sound == null)
+        {
+            Debug.Log("No Sound");
+            return;
+        }
+        audioSource.PlayOneShot(sound);
     }
 
 }

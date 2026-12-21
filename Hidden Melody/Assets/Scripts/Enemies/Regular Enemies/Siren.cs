@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 
 /*Author: Clara Lönnkrans
 */
@@ -15,12 +16,14 @@ public class Siren : MonoBehaviour
 
     private bool playerSpotted;
     private GameObject player;
+    private AudioSource audioSource;
 
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
         healthSystem = player.GetComponent<HealthSystem>();
         projectileList = new List<GameObject>();
+        audioSource = GetComponent<AudioSource>();
     }
     private void FixedUpdate()
     {
@@ -40,9 +43,8 @@ public class Siren : MonoBehaviour
         if(other.gameObject.CompareTag("Player"))
         {
             playerSpotted = true;
-
+            StartSongLoop();
             healthSystem.TickingDown = true;
-            //Debug.Log("player spotted");
         }
     }
     private void OnTriggerExit(Collider other)
@@ -51,7 +53,7 @@ public class Siren : MonoBehaviour
         {
             playerSpotted = false;
             healthSystem.TickingDown = false;
-            //Debug.Log("player left");
+            StopSongLoop();
         }
     }
     private void SpawnProjectiles()
@@ -64,4 +66,28 @@ public class Siren : MonoBehaviour
         projectileScript.direction = -transform.up;
         projectileList.Add(spawnedProjectile);
     }
+    public void StartSongLoop()
+    {
+        if (SoundBank.Instance == null)
+            return;
+
+        AudioClip sound = SoundBank.Instance.GetEnemySound("ChoireSong");
+        if (sound == null)
+        {
+            Debug.Log("No Sound");
+            return;
+        }
+        audioSource.clip = sound;
+        audioSource.Play();
+        audioSource.loop = true;
+    }
+    public void StopSongLoop()
+    {
+        if (SoundBank.Instance == null)
+            return;
+
+        audioSource.loop = false;
+    }
+
+
 }

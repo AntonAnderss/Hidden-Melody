@@ -15,5 +15,7 @@ MonoBehaviour:
   Name: Leap
   Unlocked: 1
   Description: Allows the player to leap far into the air.
+  instrumentSound: Flute
+  audioSource: {fileID: 0}
   Combination: 030000000200000001000000i
   abilityPreview: {fileID: 32900000, guid: e2bee00c67f58f44c9dd80668d3572eb, type: 3}

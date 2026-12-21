@@ -14,5 +14,6 @@ public class NoteGateButton : MonoBehaviour
 
         gate.position += Vector3.up * openHeight;
         opened = true;
+        PuzzleButtonAudio.PlayPress();
     }
 }

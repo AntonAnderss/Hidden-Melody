@@ -18,6 +18,7 @@ public class RoofButton : MonoBehaviour
     public void Press()
     {
         closeTime = Time.time + openTime;
+        PuzzleButtonAudio.PlayPress();
     }
 
     void Update()

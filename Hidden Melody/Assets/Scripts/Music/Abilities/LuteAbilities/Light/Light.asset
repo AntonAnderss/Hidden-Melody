@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: Light
   m_EditorClassIdentifier: Assembly-CSharp::Light
   Name: Light
-  Unlocked: 1
+  Unlocked: 0
   Description: Activates a cirlce or note to illuminate the nearby area and burn objects close enough
+  instrumentSound: Lute
+  audioSource: {fileID: 0}
   Combination: 020000000100000003000000i
   abilityPreview: {fileID: 32900000, guid: 8f36f340cc22a8347a98dbd9bbe507e8, type: 3}

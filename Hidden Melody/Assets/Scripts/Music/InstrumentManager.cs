@@ -22,6 +22,8 @@ public class InstrumentManager : MonoBehaviour
     bool shouldReset = false;
     [SerializeField] float combinationTime = 1.5f;
     Timer combinationTimer;
+    [Header("Animation")]
+    [SerializeField] private PlayMusicState playMusicState;
 
     private void Start()
     {
@@ -75,7 +77,11 @@ public class InstrumentManager : MonoBehaviour
             if (CurrentInstrument.TryPlayCombination(n)) //If a combination is completed
                 CombinationPlayed();
     }
-    void CombinationPlayed() { shouldReset = true; }
+    void CombinationPlayed() 
+    {
+        shouldReset = true;
+        playMusicState.PlayMusic(currentInstrumentID);
+    }
 
     /* Combination-based */
     void StartCombination() { inCombination = true; }

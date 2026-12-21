@@ -17,7 +17,10 @@ public class Ability : ScriptableObject
     [Header("Logic")]
     public Note[] Combination;
     public virtual void Perform() { Debug.LogError("Hasn't overriden Ability"); }
-    public void Unlock() { Unlocked = true; }
+    public void Unlock() 
+    {
+        Unlocked = true;
+    }
 
     [Header("Ability Video")]
     public VideoClip abilityPreview;

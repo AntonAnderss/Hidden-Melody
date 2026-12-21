@@ -41,7 +41,7 @@ public class PlayerMovement : MonoBehaviour
     void Jump(InputAction.CallbackContext obj)
     {
         // If pressed jump and doesn't have a positivit velocity in the y-axis
-        if (obj.started && rb.linearVelocity.y <= 0.0f)
+        if (obj.started)
         {
             shouldJump = true;
         }
@@ -251,6 +251,7 @@ public class PlayerMovement : MonoBehaviour
         if (other.gameObject.tag == "Player" || other.isTrigger)
             return;
 
+
         grounded = true;
     }
 
@@ -266,6 +267,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (other.gameObject.tag == "Player" || other.isTrigger)
             return;
+
 
         grounded = false;
     }

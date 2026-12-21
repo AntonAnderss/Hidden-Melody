@@ -24,8 +24,12 @@ public class Kraken : Enemy
         bodyRenderer = GetComponentInChildren<Renderer>();
         normalColor = bodyRenderer.material.color;
         maxHp = hp;
+    }
+    private void OnEnable()
+    {
         StartCoroutine(Fight());
     }
+
 
     void Update()
     {

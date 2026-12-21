@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Audio;
 
 /*
  * Author: Clara Lönnkrans
@@ -24,6 +25,7 @@ public class SirenBossScript : MonoBehaviour
 
     [SerializeField] GameObject player;
     private HealthSystem healthSystem;
+    private AudioSource audioSource;
 
 
     void Start()
@@ -31,9 +33,11 @@ public class SirenBossScript : MonoBehaviour
         isAttacking = false;
         player = GameObject.FindGameObjectWithTag("Player");
         healthSystem = player.GetComponent<HealthSystem>();
-        transform.position = new Vector3(player.transform.position.x, -4, 4);
+        transform.position = new Vector3(player.transform.position.x, player.transform.position.y - 4, 4);
         StartCoroutine(MoveUp());
         projectileList = new List<GameObject>();
+        audioSource = GetComponent<AudioSource>();
+        StartSongLoop();
     }
 
     void Update()
@@ -78,7 +82,8 @@ public class SirenBossScript : MonoBehaviour
     {
         while (transform.position.y < player.transform.position.y + 2)
         {
-            transform.position += new Vector3(player.transform.position.x, 0.8f * Time.deltaTime, 0);
+            float newYPos = transform.position.y + 0.8f * Time.deltaTime;
+            transform.position = new Vector3(player.transform.position.x, newYPos, 4);
             yield return null;
         }
         isAttacking = true;
@@ -86,6 +91,8 @@ public class SirenBossScript : MonoBehaviour
     }
     private IEnumerator MoveDown()
     {
+        StopSongLoop();
+        PlayScream();
         while (transform.position.y > player.transform.position.y - 4)
         {
             transform.position += new Vector3(0, -4f * Time.deltaTime, 0);
@@ -102,8 +109,42 @@ public class SirenBossScript : MonoBehaviour
         projectileScript.direction = -transform.up;
         projectileList.Add(spawnedProjectile);
     }
-    private void BeginMinigame()
+    public void StartSongLoop()
     {
-        
+        if (SoundBank.Instance == null)
+            return;
+
+        AudioClip sound = SoundBank.Instance.GetEnemySound("3VoiceChoireSong");
+        if (sound == null)
+        {
+            Debug.Log("No Sound");
+            return;
+        }
+        audioSource.clip = sound;
+        audioSource.Play();
+        audioSource.loop = true;
+    }
+    public void StopSongLoop()
+    {
+        if (SoundBank.Instance == null)
+            return;
+        if(audioSource.loop == true)
+        {
+            audioSource.loop = false;
+        }
+
+    }
+    public void PlayScream()
+    {
+        if (SoundBank.Instance == null)
+            return;
+
+        AudioClip sound = SoundBank.Instance.GetEnemySound("SirenScream");
+        if (sound == null)
+        {
+            Debug.Log("No Sound");
+            return;
+        }
+        audioSource.PlayOneShot(sound);
     }
 }
