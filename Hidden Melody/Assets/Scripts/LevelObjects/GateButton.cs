@@ -37,12 +37,32 @@ public class GateButton : MonoBehaviour
     if (body != null &&
         (body == box || body.CompareTag("Player") || body.CompareTag("Note")))
     {
-        pressingColliders.Add(other);
-    }
+            if (pressingColliders.Add(other) && pressingColliders.Count == 1)
+                PuzzleButtonAudio.PlayPress();
+        }
     }
 
     void OnTriggerExit(Collider other)
     {
         //pressingColliders.Remove(other);
+    }
+}
+
+internal static class PuzzleButtonAudio
+{
+    internal static void PlayPress()
+    {
+        const string soundName = "ButtonPresssed";
+        SoundBank bank = SoundBank.Instance;
+        if (bank == null || bank.otherSounds == null || !bank.TryGetComponent(out AudioSource source))
+            return;
+
+        Sound entry = System.Array.Find(bank.otherSounds, sound => sound?.soundName == soundName);
+        if (entry?.sound == null || entry.sound.Length == 0)
+            return;
+
+        AudioClip clip = bank.GetOtherSound(soundName);
+        if (clip != null)
+            source.PlayOneShot(clip);
     }
 }

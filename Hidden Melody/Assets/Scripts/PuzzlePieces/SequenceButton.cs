@@ -19,13 +19,7 @@ public class SequenceButton : MonoBehaviour
             return;
 
         pressedThisLanding = true;
-        if (SoundBank.Instance != null)
-        {
-            AudioClip clip = SoundBank.Instance.GetOtherSound("ButtonPresssed");
-
-            if (clip != null)
-                SoundBank.Instance.GetComponent<AudioSource>().PlayOneShot(clip);
-        }
+        PuzzleButtonAudio.PlayPress();
 
         gate.PressButton(buttonNumber);
     }
